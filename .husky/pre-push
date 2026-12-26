@@ -10,7 +10,9 @@ while read -r _local_ref local_sha _remote_ref remote_sha; do
   [ "$remote_sha" != "$ZERO" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null && base=$remote_sha
   [ -z "$base" ] && base=$(git merge-base origin/main "$local_sha" 2>/dev/null || true)
   if [ -z "$base" ]; then FILES="$FILES
-web/ engine/ shared/protocol/"; continue; fi                  # no comparison point: check everything
+web/
+engine/
+shared/protocol/"; continue; fi                  # no comparison point: check everything
   FILES="$FILES
 $(git diff --name-only "$base" "$local_sha")"
 done
