@@ -1,0 +1,6 @@
+{
+  "type": "frame_error",
+  "code": "bad_frame",
+  "message": {"code":"frame.bad","text":"Trame illisible"},
+  "bytes": 312
+}

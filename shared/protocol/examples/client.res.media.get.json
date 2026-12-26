@@ -1,0 +1,21 @@
+{
+  "type": "response",
+  "id": "c-1065",
+  "ok": true,
+  "result": {
+              "media": {
+                         "id": "med_01JC92IMG0",
+                         "mime": "image/png",
+                         "size": 48213,
+                         "sha256": null,
+                         "name": "capture.png",
+                         "width": 1280,
+                         "height": 720,
+                         "origin": "transcript_inline",
+                         "expiresAt": null
+                       },
+              "offset": 0,
+              "data": "iVBORw0KGgoAAAAN",
+              "eof": false
+            }
+}

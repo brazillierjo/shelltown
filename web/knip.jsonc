@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // Entries: knip finds main.ts, conversation/frame.ts (HTML pages), the Vitest tests and vite.config.ts by itself.
+  // The art scripts (../scripts/*.ts) import code from src/art/, but knip does not follow imports that leave web/:
+  // so we declare as entries the src/art/ files that these scripts still use.
+  "entry": [
+    "src/art/pixel.ts",
+    "src/art/font.ts",
+    "src/art/characters/index.ts",
+    // The test build's probe (src/test/page-probe.ts, read by tests/host/e2e.py) imports its echo worker through `?worker&url`,
+    // which knip does not follow.
+    "src/test/echo-worker.ts",
+    // The isometric study (issue #157), shown by iso-prototype.html, a page outside the build.
+    "src/pixel/iso/prototype.ts"
+  ],
+  "project": ["src/**/*.ts"]
+}

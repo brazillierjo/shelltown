@@ -1,0 +1,8 @@
+{
+  "type": "event",
+  "seq": 40165,
+  "at": 1794020000250,
+  "event": "demo.updated",
+  "actor": {"kind":"principal","principalId":"prn_local","connectionId":"con_01JC8ZHOST"},
+  "data": {"demo":{"active":true,"scenario":"load-100-30","seed":42,"speed":1,"startedAt":1794020000000}}
+}

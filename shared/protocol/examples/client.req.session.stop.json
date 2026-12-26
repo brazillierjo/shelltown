@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1005",
+  "method": "session.stop",
+  "params": {"sessionId":"ses_01JC8Z3KAT","mode":"interrupt","cancelQueued":false}
+}

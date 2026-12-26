@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1007",
+  "method": "session.archive",
+  "params": {"sessionId":"ses_01JC8ZCHAT","archived":true}
+}

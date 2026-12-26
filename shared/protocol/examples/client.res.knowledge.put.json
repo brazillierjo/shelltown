@@ -1,0 +1,21 @@
+{
+  "type": "response",
+  "id": "c-1047",
+  "ok": true,
+  "result": {
+              "item": {
+                        "id": "knw_01JC9KNOW0",
+                        "kind": "instructions",
+                        "title": "House style",
+                        "text": "Answer in French. Keep commit messages in English.",
+                        "bytes": 51,
+                        "enabled": true,
+                        "agents": "both",
+                        "redactions": 0,
+                        "createdAt": 1794016400000,
+                        "updatedAt": 1794016400000,
+                        "delivery": {"claude":"sent","codex":"sent"}
+                      },
+              "rev": 3
+            }
+}

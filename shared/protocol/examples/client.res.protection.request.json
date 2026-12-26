@@ -1,0 +1,27 @@
+{
+  "type": "response",
+  "id": "c-1059",
+  "ok": true,
+  "result": {
+              "status": "needs_gesture",
+              "gesture": {
+                           "id": "ges_01JC91HOOK",
+                           "kind": "hook_install",
+                           "state": "pending",
+                           "label": {
+                                      "code": "gesture.hook_install",
+                                      "text": "Confirmer l'installation du hook sur la surface native"
+                                    },
+                           "sessionId": null,
+                           "projectId": null,
+                           "requestedBy": {
+                                            "kind": "principal",
+                                            "principalId": "prn_local",
+                                            "connectionId": "con_01JC8ZHOST"
+                                          },
+                           "createdAt": 1794020000000,
+                           "expiresAt": 1794020300000,
+                           "resolvedAt": null
+                         }
+            }
+}

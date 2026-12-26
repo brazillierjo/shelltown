@@ -1,0 +1,6 @@
+{
+  "type": "response",
+  "id": "c-1096",
+  "ok": false,
+  "error": {"code":"method_not_found","message":"Méthode inconnue","retryable":false}
+}

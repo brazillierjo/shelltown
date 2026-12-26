@@ -1,0 +1,71 @@
+{
+  "type": "response",
+  "id": "c-1037",
+  "ok": true,
+  "result": {
+              "projectId": "prj_7f3a91c2",
+              "providers": [
+                             {
+                               "provider": "claude",
+                               "status": "ok",
+                               "indexes": [
+                                            {
+                                              "label": ".",
+                                              "text": "- [tests-avant-poussee](tests-avant-poussee.md) : lancer la suite avant chaque push",
+                                              "truncated": false,
+                                              "modifiedAt": 1794016400000
+                                            }
+                                          ],
+                               "entries": [
+                                            {
+                                              "id": "mem_01CL0001",
+                                              "provider": "claude",
+                                              "title": "tests-avant-poussee",
+                                              "summary": "Lancer la suite complète avant chaque push.",
+                                              "type": "feedback",
+                                              "text": "Lancer la suite complète avant chaque push.\n\nPourquoi : une régression est passée en relecture.",
+                                              "truncated": false,
+                                              "modifiedAt": 1794016400000,
+                                              "origin": {
+                                                          "kind": "claude_file",
+                                                          "label": ".",
+                                                          "path": {
+                                                                    "display": "memory/tests-avant-poussee.md",
+                                                                    "scope": "external",
+                                                                    "ref": null
+                                                                  },
+                                                          "threadId": null
+                                                        }
+                                            }
+                                          ],
+                               "truncated": false,
+                               "skipped": 0
+                             },
+                             {
+                               "provider": "codex",
+                               "status": "ok",
+                               "indexes": [],
+                               "entries": [
+                                            {
+                                              "id": "mem_01CX0001",
+                                              "provider": "codex",
+                                              "title": "cache-invalidation",
+                                              "summary": "Le cache se vide à chaque changement de schéma.",
+                                              "type": null,
+                                              "text": "Le cache se vide à chaque changement de schéma.\nAjouter la version au nom de clé.",
+                                              "truncated": false,
+                                              "modifiedAt": 1793933600000,
+                                              "origin": {
+                                                          "kind": "codex_thread",
+                                                          "label": "Corriger le cache",
+                                                          "path": null,
+                                                          "threadId": "0198a7c0-3d11-7a5e-9c10-1f2e3d4c5b6a"
+                                                        }
+                                            }
+                                          ],
+                               "truncated": false,
+                               "skipped": 0
+                             }
+                           ]
+            }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "response",
+  "id": "c-1023",
+  "ok": true,
+  "result": {"mime":"image/png","size":8,"offset":0,"data":"iVBORw0KGgo=","eof":true}
+}

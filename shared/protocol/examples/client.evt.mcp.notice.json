@@ -1,0 +1,15 @@
+{
+  "type": "event",
+  "seq": 40168,
+  "at": 1794020000280,
+  "event": "mcp.notice",
+  "data": {
+            "agent": "claude_code",
+            "kind": "changed",
+            "key": "ui.ambiance",
+            "value": "nuit",
+            "previous": "auto",
+            "suggestion": null,
+            "at": 1794020000000
+          }
+}

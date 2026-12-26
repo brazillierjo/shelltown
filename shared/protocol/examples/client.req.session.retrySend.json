@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1084",
+  "method": "session.retrySend",
+  "params": {"sessionId":"ses_01JC8Z3KAT","messageId":"msg_01JC93H003","force":true}
+}

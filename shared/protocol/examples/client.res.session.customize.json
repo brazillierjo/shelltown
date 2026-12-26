@@ -1,0 +1,131 @@
+{
+  "type": "response",
+  "id": "c-1008",
+  "ok": true,
+  "result": {
+              "session": {
+                           "id": "ses_01JC8Z3KAT",
+                           "source": "claude-spawned",
+                           "provider": {
+                                         "kind": "claude",
+                                         "sessionId": "5c4f50fb-aca6-464f-a394-68ab697dcf51",
+                                         "version": "2.1.292",
+                                         "entry": "sdk",
+                                         "app": null
+                                       },
+                           "projectId": "prj_7f3a91c2",
+                           "roomId": "rom_atlas",
+                           "seat": 2,
+                           "title": "Refonte du cache",
+                           "appearanceSeed": 3180226561,
+                           "persona": {
+                                        "role": "Architecte",
+                                        "look": {
+                                                  "skin": 2,
+                                                  "hair": 5,
+                                                  "style": "bun",
+                                                  "shirt": 6,
+                                                  "pants": 1,
+                                                  "accessory": "glasses",
+                                                  "tie": 3
+                                                },
+                                        "desk": ["plant","mug"]
+                                      },
+                           "state": "tool",
+                           "stateSince": 1794019995800,
+                           "stateSource": "hook",
+                           "stateReason": null,
+                           "processAlive": true,
+                           "lastSignalAt": 1794019999700,
+                           "currentTool": {
+                                            "toolId": "tol_bash",
+                                            "name": "Bash",
+                                            "label": "Terminal",
+                                            "icon": "terminal",
+                                            "mcpServer": null,
+                                            "startedAt": 1794019995800,
+                                            "summary": "npm test",
+                                            "toolUseId": "toolu_01ABCDEF",
+                                            "subagentId": null
+                                          },
+                           "activity": "Lance les tests du cache",
+                           "waiting": null,
+                           "capabilities": {
+                                             "canRead": {"allowed":true,"modes":["live"],"reason":null},
+                                             "canReply": {"allowed":true,"modes":["direct"],"reason":null},
+                                             "canApprove": {
+                                                             "allowed": true,
+                                                             "modes": ["native_surface"],
+                                                             "reason": null
+                                                           },
+                                             "canStop": {
+                                                          "allowed": true,
+                                                          "modes": ["interrupt","terminate"],
+                                                          "reason": null
+                                                        },
+                                             "canResume": {
+                                                            "allowed": false,
+                                                            "modes": [],
+                                                            "reason": {
+                                                                        "code": "cap.resume.alive",
+                                                                        "text": "Déjà en cours"
+                                                                      }
+                                                          }
+                                           },
+                           "branch": "refonte-cache",
+                           "worktree": "cache",
+                           "workdir": "moteur",
+                           "startedAt": 1794018200000,
+                           "endedAt": null,
+                           "durationMs": 742000,
+                           "context": {
+                                        "usedTokens": 48210,
+                                        "maxTokens": 200000,
+                                        "percent": 24.1,
+                                        "exact": true,
+                                        "source": "statusline",
+                                        "asOf": 1794019995000
+                                      },
+                           "cost": {"usd":0.42,"estimated":true,"source":"statusline","asOf":1794019910000},
+                           "model": {"id":"claude-haiku-4-5-20251001","label":"Haiku 4.5"},
+                           "permissionMode": "manual",
+                           "codexMode": null,
+                           "modeHeld": null,
+                           "remoteControl": true,
+                           "subagents": [
+                                          {
+                                            "id": "afd7a61606add9259",
+                                            "type": "general-purpose",
+                                            "description": "Relit la couche de cache",
+                                            "state": "running",
+                                            "background": true,
+                                            "startedAt": 1794019970000,
+                                            "endedAt": null,
+                                            "currentTool": "Lecture de fichier",
+                                            "appearanceSeed": 2719402
+                                          }
+                                        ],
+                           "terminal": {
+                                         "available": true,
+                                         "level": "live_screen",
+                                         "reason": null,
+                                         "commandActive": true,
+                                         "hosted": true,
+                                         "screen": "busy"
+                                       },
+                           "outbox": {"queued":1,"unconfirmed":0,"failed":1},
+                           "stats": {
+                                      "messages": 84,
+                                      "turns": 12,
+                                      "filesTouched": 7,
+                                      "linesAdded": 84,
+                                      "linesRemoved": 21
+                                    },
+                           "warnings": [],
+                           "experimental": false,
+                           "archived": false,
+                           "archivedAt": null,
+                           "resumedFrom": null
+                         }
+            }
+}

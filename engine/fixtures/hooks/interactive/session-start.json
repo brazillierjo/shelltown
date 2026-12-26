@@ -1,0 +1,8 @@
+{
+ "session_id": "bf6e2aea-5545-4165-9202-8681a59bb427",
+ "transcript_path": "/Users/example/.claude/projects/-Users-example-projets-demo/bf6e2aea-5545-4165-9202-8681a59bb427.jsonl",
+ "cwd": "/Users/example/projets/demo",
+ "hook_event_name": "SessionStart",
+ "source": "startup",
+ "model": "claude-haiku-4-5-20251001"
+}

@@ -1,0 +1,52 @@
+# Shelltown engine workspace.
+# Minimal, locked dependencies (Cargo.lock is versioned).
+[workspace]
+resolver = "2"
+members = ["shelltown-core", "shelltown-store", "shelltown-engine", "shelltown-hook", "shelltown-mcp"]
+
+[workspace.package]
+version = "1.2.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+libc = "0.2"
+rusqlite = { version = "0.41", features = ["bundled"] }
+tokio = { version = "1", default-features = false, features = ["rt", "net", "time", "sync", "macros"] }
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+
+# Lints every crate takes (`[lints] workspace = true`), on top of clippy's defaults: a selection of `clippy::pedantic` that
+# keeps the code plain to read and free of needless work. The pre-push hook runs clippy with `-D warnings`.
+[workspace.lints.clippy]
+assigning_clones = "warn"
+explicit_iter_loop = "warn"
+format_collect = "warn"
+if_not_else = "warn"
+implicit_clone = "warn"
+items_after_statements = "warn"
+manual_let_else = "warn"
+map_unwrap_or = "warn"
+needless_continue = "warn"
+needless_raw_string_hashes = "warn"
+range_plus_one = "warn"
+redundant_closure_for_method_calls = "warn"
+redundant_else = "warn"
+semicolon_if_nothing_returned = "warn"
+uninlined_format_args = "warn"
+unnested_or_patterns = "warn"
+unused_self = "warn"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+# Line tables only, split into a packed `.dSYM` next to each binary under
+# `target/release/`: `scripts/build-app.sh` copies it beside the app (never into it)
+# and strips the binary, so a crash offset can be symbolicated without shipping symbols.
+debug = "line-tables-only"
+split-debuginfo = "packed"

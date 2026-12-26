@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1021",
+  "method": "project.requestGhAccess",
+  "params": {"projectId":"prj_7f3a91c2","enabled":true}
+}

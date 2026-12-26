@@ -1,0 +1,6 @@
+{
+  "type": "hook.verdict",
+  "requestId": "hk-7f19c2a6d4",
+  "inputSha256": "d0252408f49d0fd8801df1956624c490c02b31518fcbd041007574f68207144b",
+  "decision": "allow"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "response",
+  "id": "c-1039",
+  "ok": true,
+  "result": {
+              "text": "Run checks.\n",
+              "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+}

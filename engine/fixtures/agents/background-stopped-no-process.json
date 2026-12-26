@@ -1,0 +1,42 @@
+[
+ {
+  "pid": 29290,
+  "cwd": "/Users/example/projets/demo",
+  "kind": "interactive",
+  "startedAt": 1794012638533,
+  "sessionId": "5c4f50fb-aca6-464f-a394-68ab697dcf51",
+  "name": "probe-inter",
+  "status": "waiting",
+  "waitingFor": "permission prompt"
+ },
+ {
+  "pid": 29317,
+  "cwd": "/Users/example/projets/demo",
+  "kind": "interactive",
+  "startedAt": 1794012638842,
+  "sessionId": "581f1948-ba8f-4b3c-beac-865f2ab2f647",
+  "name": "proj-dd",
+  "status": "waiting",
+  "waitingFor": "permission prompt"
+ },
+ {
+  "pid": 29362,
+  "id": "0606b045",
+  "cwd": "/Users/example/projets/demo",
+  "kind": "background",
+  "startedAt": 1794012640182,
+  "sessionId": "0606b045-8167-4a08-be8c-9177ab39be04",
+  "name": "probe-bg",
+  "status": "idle",
+  "state": "working"
+ },
+ {
+  "id": "c21d2217",
+  "cwd": "/Users/example/projets/demo",
+  "kind": "background",
+  "startedAt": 1794012668742,
+  "sessionId": "c21d2217-7fbb-476b-85fc-af2ca2ff9f75",
+  "name": "probe-blocked",
+  "state": "stopped"
+ }
+]

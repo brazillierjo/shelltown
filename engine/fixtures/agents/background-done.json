@@ -1,0 +1,13 @@
+[
+ {
+  "pid": 36856,
+  "id": "e88afb77",
+  "cwd": "/Users/example/projets/demo",
+  "kind": "background",
+  "startedAt": 1794013415638,
+  "sessionId": "e88afb77-e6a7-4add-8ed0-dc38208d04f7",
+  "name": "pb1",
+  "status": "idle",
+  "state": "done"
+ }
+]

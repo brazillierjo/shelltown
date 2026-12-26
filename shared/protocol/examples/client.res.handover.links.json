@@ -1,0 +1,16 @@
+{
+  "type": "response",
+  "id": "c-1057",
+  "ok": true,
+  "result": {
+              "links": [
+                         {
+                           "direction": "to",
+                           "sessionId": "ses_01JC8ZCODX",
+                           "agent": "codex",
+                           "title": "Cache, review",
+                           "at": 1794020000000
+                         }
+                       ]
+            }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1028",
+  "method": "session.openIn",
+  "params": {"sessionId":"ses_01JC8Z9LOC","target":"terminal","way":"copy"}
+}

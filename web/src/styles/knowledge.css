@@ -1,0 +1,48 @@
+/* Project knowledge (issue #43): the panel. It reuses the capabilities panel's rows and the memory panel's tools; tokens only (decision 0012). */
+.knpop .btn.danger { background: transparent; color: var(--alert); box-shadow: inset 0 0 0 1px var(--alert); }
+.knchips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.knagent { display: inline-flex; align-items: center; gap: 4px; color: var(--text-2); font: 500 11px var(--font); }
+.capchip.kn-sent, .capchip.kn-s-current { color: var(--accent); }
+.capchip.kn-off, .capchip.kn-not_chosen, .capchip.kn-s-none, .capchip.kn-s-not_driven, .capchip.kn-kind { color: var(--text-3); }
+.capchip.kn-too_large, .capchip.kn-s-older { color: var(--alert); }
+.capchip .ai-icon { vertical-align: -1px; }
+.knactions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 2px; }
+.knactions .btn { height: 28px; padding: 0 10px; }
+.knform { display: grid; gap: 6px; margin: 6px 0; padding: 8px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+.knform .memtools { margin: 0; }
+.knform input.memsearch { flex: none; width: 100%; box-sizing: border-box; }
+.kntext { box-sizing: border-box; width: 100%; min-height: 140px; padding: 8px 10px; border: 0; background: var(--well); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); font: 13px/1.5 var(--mono); resize: vertical; }
+.kntext:focus-visible, .knform .memsearch:focus-visible, .knform .memtype:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.knformfoot { display: flex; align-items: center; gap: 6px; }
+.kncount { color: var(--text-3); font: 500 11px var(--font); font-variant-numeric: tabular-nums; }
+.kncount.over { color: var(--alert); }
+.knsentbox { display: grid; gap: 4px; margin: 8px 2px 2px; padding-top: 8px; border-top: 1px solid var(--line); }
+.knsent { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; color: var(--text-2); font-size: 12px; line-height: 1.45; }
+.knlink { padding: 0; border: 0; background: none; color: var(--accent); font: 600 12px var(--font); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.knlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Codex reads the notes from its profile: the switch, then one line when the copy is older or was changed elsewhere. */
+.kncodexbox { display: grid; gap: 4px; margin-top: 2px; }
+.kncodex { color: var(--text); gap: 8px; }
+.kncodexbox .memnote { margin: 0; }
+.kncodexbox .memnote:empty { display: none; }
+.knctx { margin: 6px 0 2px; }
+.knctx .memtext { margin: 0; max-height: 220px; }
+.knsession { display: flex; align-items: center; gap: 8px; padding: 5px 8px; font-size: 13px; }
+.knsession.target { background: var(--surface-2); }
+.knsess-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+/* Markdown of a note or of a file, drawn by the inert tree of the conversation (no HTML, nothing opens). */
+.knmd { margin: 4px 0; padding: 8px 10px; background: var(--well); color: var(--text); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; max-height: 280px; overflow: auto; user-select: text; -webkit-user-select: text; }
+.knmd p { margin: 0 0 0.7em; }
+.knmd p:last-child { margin-bottom: 0; }
+.knmd .md-h { margin: 1em 0 0.4em; line-height: 1.3; font-weight: 650; }
+.knmd h3 { font-size: 1.2em; } .knmd h4 { font-size: 1.1em; } .knmd h5, .knmd h6 { font-size: 1em; }
+.knmd ul, .knmd ol { margin: 0.3em 0 0.7em; padding-left: 1.4em; }
+.knmd blockquote { margin: 0.6em 0; padding: 0.1em 0 0.1em 10px; border-left: 1px solid var(--veil-4); color: var(--text-2); }
+.knmd hr { border: 0; border-top: 1px solid var(--line); margin: 1em 0; }
+.knmd code.inl { font: 0.9em var(--mono); background: var(--veil-2); padding: 0.1em 0.35em; }
+.knmd .knpre { margin: 0.5em 0; padding: 6px 8px; background: var(--veil-1); font: 12px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.knmd .inertlink { color: var(--text-2); text-decoration: underline; text-underline-offset: 2px; cursor: default; }
+.knmd .lh { font-size: 0.85em; color: var(--text-3); font-family: var(--mono); }
+.knmd .tablewrap { overflow-x: auto; margin: 0.6em 0; }
+.knmd table { border-collapse: collapse; } .knmd th, .knmd td { padding: 3px 8px; border: 1px solid var(--line); text-align: left; }
+.knpreview { margin-top: 4px; }

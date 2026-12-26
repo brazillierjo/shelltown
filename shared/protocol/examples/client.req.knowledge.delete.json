@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1048",
+  "method": "knowledge.delete",
+  "params": {"projectId":"prj_7f3a91c2","itemId":"knw_01JC9KNOW0"}
+}

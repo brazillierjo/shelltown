@@ -1,0 +1,18 @@
+{
+  "type": "response",
+  "id": "c-1054",
+  "ok": true,
+  "result": {
+              "available": true,
+              "models": [
+                          {
+                            "id": "gpt-6.1-sol",
+                            "name": "GPT-6.1-Sol",
+                            "efforts": ["low","medium","high","xhigh"],
+                            "defaultEffort": "low"
+                          }
+                        ],
+              "defaultModel": "gpt-6.1-sol",
+              "defaultEffort": "high"
+            }
+}

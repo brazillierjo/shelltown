@@ -1,0 +1,13 @@
+{
+  "type": "hook.statusline",
+  "v": 1,
+  "sentAt": 1794020000000,
+  "sessionId": "0606b045-8167-4a08-be8c-9177ab39be04",
+  "model": {"id":"claude-haiku-4-5-20251001","displayName":"Haiku 4.5"},
+  "context": {"usedPercentage":18,"windowSize":200000},
+  "costUsd": 0.07389,
+  "rateLimits": [
+                  {"id":"five_hour","usedPercentage":35,"resetsAt":1794028040000},
+                  {"id":"seven_day","usedPercentage":58,"resetsAt":1794320000000}
+                ]
+}

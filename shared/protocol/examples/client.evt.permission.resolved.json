@@ -1,0 +1,29 @@
+{
+  "type": "event",
+  "seq": 40157,
+  "at": 1794020000170,
+  "event": "permission.resolved",
+  "data": {
+            "permission": {
+                            "id": "prm_5f0c9a7e2b1d48c6a3e7d90b1c2f6a48",
+                            "sessionId": "ses_01JC8Z9LOC",
+                            "subagentId": null,
+                            "state": "allowed",
+                            "toolName": "Bash",
+                            "toolLabel": "Terminal",
+                            "icon": "terminal",
+                            "mcpServer": null,
+                            "summary": "npm run build",
+                            "risk": "risky",
+                            "requestedAt": 1794019988000,
+                            "expiresAt": 1794020108000,
+                            "resolvedAt": 1794020003000,
+                            "resolvedBy": "native_surface",
+                            "decidable": {
+                                           "allowed": false,
+                                           "modes": [],
+                                           "reason": {"code":"cap.approve.resolved","text":"Déjà réglée"}
+                                         }
+                          }
+          }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "response",
+  "id": "c-1036",
+  "ok": true,
+  "result": {"projects":[{"projectId":"prj_7f3a91c2","count":2,"latestAt":1794016400000}]}
+}

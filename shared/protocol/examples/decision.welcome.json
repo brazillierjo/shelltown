@@ -1,0 +1,7 @@
+{
+  "type": "decision.welcome",
+  "protocol": {"major":1,"minor":0},
+  "serverTime": 1794020000000,
+  "pending": 1,
+  "rateLimit": {"perSession":6,"windowMs":10000}
+}

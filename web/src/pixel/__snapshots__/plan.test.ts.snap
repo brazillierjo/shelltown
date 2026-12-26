@@ -1,0 +1,3 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`look > is stable and matches the notch helper (Swift) 1`] = `"[[0,4,"long",4,1,0,0],[0,4,"bald",0,1,0,2],[1,3,"cap",1,1,0,0]]"`;

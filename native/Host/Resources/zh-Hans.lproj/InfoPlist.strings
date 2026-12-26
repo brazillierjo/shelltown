@@ -1,0 +1,6 @@
+"NSAppleEventsUsageDescription" = "当你提出要求时，此 App 会将智能体的终端窗口置于最前。";
+"NSDocumentsFolderUsageDescription" = "此 App 会读取你项目中的 .git 文件夹，以便按项目对智能体分组。";
+"NSDesktopFolderUsageDescription" = "此 App 会读取你项目中的 .git 文件夹，以便按项目对智能体分组。";
+"NSDownloadsFolderUsageDescription" = "此 App 会读取你项目中的 .git 文件夹，以便按项目对智能体分组。";
+"NSMicrophoneUsageDescription" = "当你向智能体口述时，此 App 会聆听；它也让智能体的 CLI 在其终端中使用麦克风接收你的口述。";
+"NSSpeechRecognitionUsageDescription" = "此 App 在这台 Mac 上把你向智能体口述的内容转为文字。";

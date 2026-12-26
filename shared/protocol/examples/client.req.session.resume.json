@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1006",
+  "method": "session.resume",
+  "params": {"sessionId":"ses_01JC8ZCHAT","idempotencyKey":"rs-01JC94C9S4","prompt":"Reprenons."}
+}

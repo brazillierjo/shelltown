@@ -1,0 +1,29 @@
+{
+  "type": "event",
+  "seq": 40153,
+  "at": 1794020000130,
+  "event": "meeting.added",
+  "data": {
+            "meeting": {
+                         "id": "mtg_01JC95MEET",
+                         "subject": "Faut-il découper le module de synchronisation ?",
+                         "projectId": "prj_a41f90c2",
+                         "roomId": "rom_reunion",
+                         "participants": [
+                                           {"sessionId":"ses_01JC8Z3KAT","name":"Architecte"},
+                                           {"sessionId":"ses_01JC8Z9LOC","name":"Relecteur"}
+                                         ],
+                         "state": "running",
+                         "reason": null,
+                         "turnsUsed": 0,
+                         "maxTurns": 12,
+                         "speaker": "ses_01JC8Z3KAT",
+                         "addressee": "ses_01JC8Z9LOC",
+                         "summarizing": false,
+                         "exchanges": [],
+                         "summary": null,
+                         "createdAt": 1794019880000,
+                         "endedAt": null
+                       }
+          }
+}

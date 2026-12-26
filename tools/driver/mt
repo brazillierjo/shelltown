@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Drive the Shelltown test build in the background, through its test-control socket (native/Host/TestControl.swift).
+
+  mt launch [--demo SCENARIO] [--real] [--no-browser] [--app PATH] [ENGINE ARGS...]
+                          start the test build in an isolated home, on the built-in display, without taking the focus;
+                          prints the trial folder. --real keeps the real HOME (real `claude`/`codex` trials): only the
+                          data folder is isolated, and the executable is launched directly (never through `open`).
+                          --no-browser opens no browser: `mt raw '{"cmd":"links"}'` and
+                          `mt raw '{"cmd":"project-pages"}'` say what would have opened.
+  mt place                put the window back on the built-in display (after a change of screen arrangement)
+  mt state                window, page, bridge and child state as JSON
+  mt eval 'JS'            run JavaScript in the page; an expression, or a function body with `return`
+  mt raw '{"cmd":...}'    any test-control command
+  mt shot NAME            screenshot of the window into $MT_SHOTS (default build/evidence), prints the path; where
+                          `screencapture` is refused (no Screen Recording), the page as WebKit composites it
+  mt quit                 quit the app of the current trial and wait for its children
+
+The trial folder is $MT_H, or the last one launched (/tmp/shelltown-trial.current). It lives under /tmp because the control
+and hook sockets need a short path. The window is shown off screen if it must be (a display whose Space belongs to an app in
+full screen): the test command `offscreen` keeps the page painting, so `mt shot` still shows the real window. Demo mode only
+for anything kept."""
+import json, os, re, shutil, signal, socket, subprocess, sys, tempfile, time
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SHOTS = os.environ.get("MT_SHOTS", os.path.join(REPO, "build", "evidence"))
+CURRENT = "/tmp/shelltown-trial.current"
+
+
+def home():
+    return os.environ.get("MT_H") or os.path.realpath(CURRENT)
+
+
+def send(command, h=None, timeout=60):
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(timeout)
+    s.connect(os.path.join(h or home(), "c.sock"))
+    s.sendall(json.dumps(command).encode() + b"\n")
+    data = b""
+    while not data.endswith(b"\n"):
+        chunk = s.recv(1 << 16)
+        if not chunk:
+            break
+        data += chunk
+    s.close()
+    return json.loads(data.decode() or "{}")
+
+
+def place(h=None):
+    """On the built-in display, in front without taking the focus."""
+    send({"cmd": "set-frame", "screen": "builtin"}, h)
+    return send({"cmd": "order-front"}, h)
+
+
+def launch(argv):
+    app, demo, real, no_browser, rest = os.path.join(REPO, "build", "test", "Shelltown.app"), None, False, False, []
+    it = iter(argv)
+    for a in it:
+        if a == "--app":
+            app = next(it)
+        elif a == "--demo":
+            demo = next(it)
+        elif a == "--real":
+            real = True
+        elif a == "--no-browser":
+            no_browser = True
+        else:
+            rest.append(a)
+    h = tempfile.mkdtemp(prefix="shelltown-trial.", dir="/tmp")
+    os.makedirs(os.path.join(h, "data"))
+    if os.path.islink(CURRENT):
+        os.unlink(CURRENT)
+    os.symlink(h, CURRENT)
+    isolated = [] if real else [f"--home {h} --claude-home {h}/.claude"]
+    engine_args = " ".join(isolated + [f"--data-dir {h}/data"] + ([f"--demo {demo}"] if demo else []) + rest)
+    env = {"SHELLTOWN_TEST_CONTROL": f"{h}/c.sock", "SHELLTOWN_TEST_ENGINE_ARGS": engine_args}
+    if no_browser:
+        env["SHELLTOWN_TEST_NO_BROWSER"] = "1"
+    if real:
+        log = open(os.path.join(h, "app.log"), "w")
+        subprocess.Popen([os.path.join(app, "Contents", "MacOS", "Shelltown")], stdout=log, stderr=log, start_new_session=True,
+                         env=dict(os.environ, **env))
+    else:
+        os.makedirs(os.path.join(h, ".claude"))
+        env["CFFIXED_USER_HOME"] = h
+        subprocess.check_call(["open", "-n", "-g"] + [x for k, v in env.items() for x in ("--env", f"{k}={v}")] + [app])
+    for _ in range(100):
+        try:
+            if send({"cmd": "state"}, h, timeout=5).get("ok"):
+                break
+        except OSError:
+            pass
+        time.sleep(0.2)
+    else:
+        sys.exit("the app did not answer on its control socket")
+    send({"cmd": "offscreen", "on": True}, h)
+    place(h)
+    print(h)
+
+
+def shot(name):
+    number = send({"cmd": "state"})["windowNumber"]
+    os.makedirs(SHOTS, exist_ok=True)
+    out = os.path.join(SHOTS, name + ".png")
+    if subprocess.call(["screencapture", "-x", "-o", "-l", str(number), out]) != 0:
+        # No Screen Recording for the app this runs from (a terminal that lacks it): the page as WebKit composites it, through
+        # /tmp, without the window's frame.
+        tmp = os.path.join(home(), "snapshot.png")
+        r = send({"cmd": "snapshot", "path": tmp})
+        if not r.get("ok"):
+            sys.exit("snapshot: %s" % r.get("error"))
+        shutil.move(tmp, out)
+        print("screencapture refused: page snapshot (WebKit composite, no window frame)", file=sys.stderr)
+    print(out)
+
+
+def signal_to(pid, sig):
+    """True if the process was there to take the signal (0: only asks whether it is)."""
+    try:
+        os.kill(pid, sig)
+        return True
+    except ProcessLookupError:
+        return False
+
+
+def quit_app():
+    h = home()
+    # The children carry the trial folder on their command line; the app itself is found through its control socket.
+    found = subprocess.run(["pgrep", "-U", str(os.getuid()), "-f", f"Shelltown.app/Contents/.* {h}/"], capture_output=True, text=True)
+    children = [int(p) for p in found.stdout.split()]
+    try:
+        app = [int(send({"cmd": "state"}, h, timeout=5)["pid"])]
+    except (OSError, KeyError, ValueError):
+        app = []
+    for p in app or children:
+        signal_to(p, signal.SIGTERM)  # a SIGTERM quits without the confirmation sheet, and the app ends its children
+    for _ in range(40):
+        left = [p for p in app + children if signal_to(p, 0)]
+        if not left:
+            break
+        time.sleep(0.2)
+    for p in left:
+        signal_to(p, signal.SIGKILL)
+    still = subprocess.run(["pgrep", "-fl", "Shelltown.app/Contents"], capture_output=True, text=True).stdout.strip()
+    print("still running:", still or "nothing")
+
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0] in ("-h", "--help"):
+        sys.exit(__doc__)
+    if a[0] == "launch":
+        launch(a[1:])
+    elif a[0] == "place":
+        print(json.dumps(place()))
+    elif a[0] == "state":
+        print(json.dumps(send({"cmd": "state"}), indent=1, ensure_ascii=False))
+    elif a[0] == "eval":
+        js = a[1] if re.search(r"\breturn\b", a[1]) else f"return ({a[1]})"
+        reply = send({"cmd": "eval", "js": js})
+        print(reply["result"] if isinstance(reply.get("result"), str) else json.dumps(reply, ensure_ascii=False))
+    elif a[0] == "raw":
+        print(json.dumps(send(json.loads(a[1])), ensure_ascii=False))
+    elif a[0] == "shot":
+        shot(a[1])
+    elif a[0] == "quit":
+        quit_app()
+    else:
+        sys.exit(__doc__)
+
+
+main()

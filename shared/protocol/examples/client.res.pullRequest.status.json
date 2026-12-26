@@ -1,0 +1,45 @@
+{
+  "type": "response",
+  "id": "c-1020",
+  "ok": true,
+  "result": {
+              "access": "granted",
+              "pending": false,
+              "fetchedAt": 1794020000000,
+              "nextRefreshAt": 1794020030000,
+              "error": null,
+              "pullRequest": {
+                               "state": "open",
+                               "isDraft": false,
+                               "title": "Add a cache to the session store",
+                               "reviewDecision": "changes_requested",
+                               "mergeable": "mergeable",
+                               "checks": [
+                                           {"name":"build","status":"passed"},
+                                           {"name":"unit tests","status":"failed"}
+                                         ],
+                               "checksOmitted": 0,
+                               "comments": [
+                                             {
+                                               "id": "r1",
+                                               "kind": "review",
+                                               "reviewState": "changes_requested",
+                                               "author": "jdoe",
+                                               "at": 1794012800000,
+                                               "body": "The key should include the user id.",
+                                               "truncated": false
+                                             },
+                                             {
+                                               "id": "c2",
+                                               "kind": "comment",
+                                               "reviewState": null,
+                                               "author": "octocat",
+                                               "at": 1794016400000,
+                                               "body": "Could you add a test for the expiry?",
+                                               "truncated": false
+                                             }
+                                           ],
+                               "commentsOmitted": 0
+                             }
+            }
+}

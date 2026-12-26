@@ -1,0 +1,214 @@
+/* Colour tokens: the only source of colours for the interface (decision 0012, revised on 11 November 2026).
+   Imported by base.css (main page) and by frame.css (isolated panel frame, a separate document): same file, same values.
+   Outside this file, no `#hex` and no `rgb()` in web/src/styles, web/src/conversation and web/src/ui: web/src/styles/tokens.test.ts checks it,
+   measures the contrasts (WCAG AA), checks that every colour is a step of the master palette (web/src/pixel/palette.ts, the same
+   ramps as the pixel world) and compares these values to native/Notch/Palette.swift.
+   The interface is black and white, like the logo (15 November 2026), all from the graphite ramp: true black around the office
+   (the stage, the terminal), near-black greys that lift the plates and their controls a step at a time; three whites: a softened one
+   for running text, a readable grey for descriptions, the brightest for the selection and the actions. Borders stay quiet. Colour lives in the world; on a plate it is spent on meaning only: the states, the diffs,
+   the tools, the agents. Tokens by role, not by hue; the comment after a value names its ramp step.
+   State colours are never alone: the dot shape, text or a pictogram goes with them (ui.css, "States"). */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, from the most recessed to the most raised: the graphite ramp, true black first. */
+  --bg: #000000;          /* graphite 0: scene background, behind the canvas; native host background (SceneColor) */
+  --well: #000000;        /* graphite 0: well: terminal, log, code blocks */
+  --surface: #0f0f11;     /* graphite 2: HUD plates, conversation window, panels, the sidebar and the top bar */
+  --surface-2: #18181b;   /* graphite 3: controls, fields, hover, cards inside a panel */
+  --surface-3: #222226;   /* graphite 4: selection, bubbles, menus */
+
+  /* Text: three levels (graphite ramp), each at 4.5:1 or more on every surface, and the brightest white kept for what is chosen or
+     acted on (--text-hi, --accent). */
+  --text: #e4e4e7;        /* graphite 8: running text, a softened white */
+  --text-2: #b8b8bf;      /* graphite 7: secondary: descriptions */
+  --text-3: #8b8b93;      /* graphite 6: tertiary: captions, timestamps */
+  --text-hi: #ffffff;     /* graphite 9: headings, highlighted values, what is selected */
+
+  /* Hairlines and veils: white over black, black under white. */
+  --line: rgb(255 255 255 / 8%);
+  --line-2: rgb(255 255 255 / 14%);
+  --veil-1: rgb(255 255 255 / 4%);
+  --veil-2: rgb(255 255 255 / 7%);
+  --veil-3: rgb(255 255 255 / 11%);
+  --veil-4: rgb(255 255 255 / 18%);
+  --shade-1: rgb(0 0 0 / 25%);
+  --shade-2: rgb(0 0 0 / 40%);
+  --shade-3: rgb(0 0 0 / 55%);
+  --scrim: rgb(0 0 0 / 66%);
+
+  /* Accent: the brightest white, for the actions, the selection and the focus. The rims of controls are the same white, kept quiet
+     (a faint hairline at rest), and come up on what is selected, focused or hovered. */
+  --accent: #ffffff;      /* graphite 9 */
+  --edge: rgb(255 255 255 / 10%);
+  --edge-dim: rgb(255 255 255 / 14%);
+  --edge-strong: rgb(255 255 255 / 36%);
+  --accent-shade: rgb(139 139 147 / 55%);
+  --on-fill: #000000;     /* graphite 0: text on a light fill: accent, white, waiting, alert, work */
+  --on-fill-dim: #8b8b93; /* graphite 6: a shortcut written on a white button */
+
+  /* States: work, rest, waiting, alert. Hues chosen to stay distinct under normal vision, protanopia, deuteranopia
+     and tritanopia (ΔE gap of at least 25 between two states, measured in tokens.test.ts). Error reuses waiting: both
+     call for an action. */
+  --work: #74e29f;        /* jade 4 */
+  --rest: #7498d9;        /* steel 4 */
+  --wait: #f46842;        /* brick 4, vermilion */
+  --alert: #f6d94f;       /* brass 4, taxi yellow */
+
+  /* Solid fills with white text: decision buttons, notch pills and tags, error bubble. */
+  --solid-ok: #067d6e;    /* jade 2 */
+  --solid-info: #456689;  /* steel 2 */
+  --solid-caution: #744b20; /* brass 1 */
+  --solid-danger: #af3e30; /* brick 2 */
+  --on-solid: #ffffff;
+  --neutral-fill: rgb(228 228 231 / 16%);
+
+  /* Tool tints: one per tool family in the inventory bar. Categories, not states: never a state's own step, mostly the pale ends of
+     the ramps, so a state colour still stands out. The names are historical (there is no lilac or rose in the building). */
+  --tint-mint: #c4f0ba;   /* jade 5 */
+  --tint-paper: #e0dbc5;  /* stone 4 */
+  --tint-amber: #d7ab78;  /* oak 4 */
+  --tint-sky: #97bfe6;    /* steel 5 */
+  --tint-lilac: #bbe2f0;  /* steel 6 */
+  --tint-peach: #f2c7a8;  /* brick 5 */
+  --tint-rose: #37a88a;   /* jade 3 */
+
+  /* Code and diffs. The + or − sign always goes with the colour. */
+  --add: #74e29f;         /* jade 4 */
+  --del: #f46842;         /* brick 4 */
+
+  /* Claude Code and Codex pictograms: two shapes, two hues, the name always next to them. */
+  --ai-claude: #d7ab78;   /* oak 4 */
+  --ai-codex: #bbe2f0;    /* steel 6 */
+  --ai-codex-ink: #08080a; /* graphite 1 */
+
+  /* Colour dot for an agent in lists: the same ramp step as the character's shirt (directions.ts, `shirts`). */
+  --agent-1: #d94e30;     /* brick 3 */
+  --agent-2: #5b84ae;     /* steel 3 */
+  --agent-3: #d4a64c;     /* brass 3 */
+  --agent-4: #37a88a;     /* jade 3 */
+  --agent-5: #b98656;     /* oak 3 */
+  --agent-6: #f5eeda;     /* stone 5 */
+  --agent-7: #97bfe6;     /* steel 5 */
+
+  /* Materials of the set reused in the interface: bronze, signs (ivory enamel), notch. */
+  --metal: #d7ab78;       /* oak 4 */
+  --sign: #f5eeda;        /* stone 5 */
+  --sign-ink: #000000;    /* graphite 0 */
+  --vignette: rgb(0 0 0 / 24%);
+  --lock-veil: rgb(0 0 0 / 42%); /* the city behind the lock screen (city/lock.ts) */
+  --notch: #000000;
+
+  /* Corners and borders (issue #51, decision 0037): angular, pixel-art chrome. No smooth radius and no blurred shadow anywhere in the
+     page: web/src/styles/corners.test.ts fails on a `border-radius` other than 0 or a shadow with a blur. One interface pixel is --px
+     (2 CSS px, the step of the world's bubbles).
+     - A plate (what stands on the scene or floats over it: windows, dialogs, panels, popups, cards, menus, tooltips, the toolbar,
+       the mini-map, notices) wears a ring: four bars one pixel thick laid outside its box, side by side, so every corner loses exactly
+       one pixel (the stepped notch). The ring is opaque: the scene never shows through the frame. Then a hard shadow (below).
+     - A control inside a plate (button, field, chip, badge, row, tab, key) is a square tile with a 1 px rim inside; what you press
+       also gets the pixel bevel (light top edge, dark bottom edge): --bevel, --bevel-fill on a brass fill.
+     - Focus rings are square: an outline, 2 px, 2 px away.
+     - What cannot wear a ring is notched with a clip-path: --px-notch (a portrait frame), --px-notch-bottom (what
+       hangs from an edge: the demo banner).
+     - State dots are pixel shapes: --px-disc (work; hollow for rest), --px-diamond (waiting, error), --px-triangle (alert).
+     The terminal's content (xterm.js) is the exception; its frame is a plate like the others. */
+  --px: 2px;
+  --frame: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  --frame-strong: color-mix(in srgb, var(--accent) 34%, var(--surface));
+  --ring: 0 calc(-1 * var(--px)) 0 0 var(--frame), 0 var(--px) 0 0 var(--frame), calc(-1 * var(--px)) 0 0 0 var(--frame), var(--px) 0 0 0 var(--frame);
+  --ring-strong: 0 calc(-1 * var(--px)) 0 0 var(--frame-strong), 0 var(--px) 0 0 var(--frame-strong), calc(-1 * var(--px)) 0 0 0 var(--frame-strong), var(--px) 0 0 0 var(--frame-strong);
+  --ring-wait: 0 calc(-1 * var(--px)) 0 0 var(--wait), 0 var(--px) 0 0 var(--wait), calc(-1 * var(--px)) 0 0 0 var(--wait), var(--px) 0 0 0 var(--wait);
+  --ring-brass: 0 calc(-1 * var(--px)) 0 0 var(--accent), 0 var(--px) 0 0 var(--accent), calc(-1 * var(--px)) 0 0 0 var(--accent), var(--px) 0 0 0 var(--accent);  /* what can be clicked, pointed at */
+  --bevel: inset 0 1px 0 var(--veil-2), inset 0 calc(-1 * var(--px)) 0 var(--shade-2);
+  --bevel-fill: inset 0 1px 0 var(--veil-4), inset 0 calc(-1 * var(--px)) 0 var(--accent-shade);  /* the same on a brass fill */
+  --px-notch: polygon(var(--px) 0, calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px), 100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%, var(--px) 100%, var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px)), 0 var(--px), var(--px) var(--px));
+  --px-notch-bottom: polygon(0 0, 100% 0, 100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%, var(--px) 100%, var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px)));
+  --px-disc: polygon(25% 0, 75% 0, 75% 12.5%, 87.5% 12.5%, 87.5% 25%, 100% 25%, 100% 75%, 87.5% 75%, 87.5% 87.5%, 75% 87.5%, 75% 100%, 25% 100%, 25% 87.5%, 12.5% 87.5%, 12.5% 75%, 0 75%, 0 25%, 12.5% 25%, 12.5% 12.5%, 25% 12.5%);
+  --px-diamond: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  --px-triangle: polygon(50% 0, 100% 100%, 0 100%);
+
+  /* Shadows: hard offsets, like the world's bubbles; never a blur. A plate's shadow starts under its ring. */
+  --drop: 0 var(--px) 0 0 rgb(0 0 0 / 55%);                 /* a tile on its plate */
+  --lift: 0 calc(2 * var(--px)) 0 0 rgb(0 0 0 / 55%);       /* a plate on the scene: one pixel under the ring */
+  --float: 0 calc(3 * var(--px)) 0 0 rgb(0 0 0 / 70%);      /* a window or a popup above everything: two pixels */
+
+  /* The hosted terminal (xterm.js, web/src/conversation/terminal-view.ts): the 16 ANSI colours, read on --well, all from the master ramps, so
+     the terminal is the same object as the plate around it: the normal colours are the midtones (the states' own steps), the bright
+     ones the light end of the same ramps. Magenta and cyan have no ramp of their own in the building: oak (copper) and jade (teal)
+     stand in. Black is a surface, not a text colour. Each text colour is 4.5:1 or more on the well (tokens.test.ts). */
+  --term-black: #36363c;          /* graphite 5 */
+  --term-red: #f46842;            /* brick 4 */
+  --term-green: #74e29f;          /* jade 4 */
+  --term-yellow: #f6d94f;         /* brass 4 */
+  --term-blue: #7498d9;           /* steel 4 */
+  --term-magenta: #d7ab78;        /* oak 4 */
+  --term-cyan: #37a88a;           /* jade 3 */
+  --term-white: #b8b8bf;          /* graphite 7 */
+  --term-bright-black: #8b8b93;   /* graphite 6 */
+  --term-bright-red: #f2c7a8;     /* brick 5 */
+  --term-bright-green: #c4f0ba;   /* jade 5 */
+  --term-bright-yellow: #f8f0be;  /* brass 5 */
+  --term-bright-blue: #97bfe6;    /* steel 5 */
+  --term-bright-magenta: #eecfa1; /* oak 5 */
+  --term-bright-cyan: #bbe2f0;    /* steel 6 */
+  --term-bright-white: #e4e4e7;   /* graphite 8 */
+  --term-selection: #ffffff38;    /* graphite 9 at 22% */
+
+  /* Left margin of the top-left corner: 12 px, or 84 px when the macOS window buttons float there (ui.css). */
+  --chrome-left: 12px;
+  /* Widths set by core/stage.ts, 0 when there is none: the conversation panel beside the stage (`--dock-conv`), the tools' dock at
+     the window's right edge (`--dock-tool`), both together (`--dock`, where the stage ends), the tools' panel beside the sidebar. */
+  --dock: 0px;
+  --dock-conv: 0px;
+  --dock-tool: 0px;
+  --dock-left: 0px;
+  --stage-left: 0px;
+  /* The frame (frame.css): the top bar's height (core/stage.ts's TOP_BAR), the sidebar's width, and its width now (0 when folded,
+     set by core/stage.ts). */
+  --top: 38px;
+  --side-w: 264px;
+  --side: 0px;
+
+  /* Motion (DESIGN.md, "Motion"): a plate comes in over `--t-in` and leaves faster, over `--t-out`; `--rise` (a plate) and `--shift`
+     (the help, from its side) are the only moves, and reduced motion sets both to 0, keeping the fades (ui.css). The curves:
+     `--ease-out` (ui.css), and for the panels the gentler start of `EASE_PANEL` (web/src/ui/slide.ts). */
+  --t-in: 180ms;
+  --t-out: 120ms;
+  --rise: 4px;
+  --shift: 24px;
+
+  /* Layers: the one z-index scale of the page, from the office up. The HUD (ui.css `.hud`) is a stacking context of its own, over
+     the world's canvas, and every layer below but the tooltips lies in it. The terminals' wall (conversation/wall.css) is a layer
+     of the office: over its cards, under everything the frame opens (a sheet, a window, the help, a dialog), which comes in front
+     of it as it is (issue 151; styles/layers.test.ts checks the order). The parts of one plate order themselves inside it with
+     small numbers of their own (1 to 4). */
+  --z-hotspot: 3;     /* what can be clicked in the office: a memory cabinet, a room's plate */
+  --z-card: 7;        /* the hover card, the meeting's speaker */
+  --z-wall: 8;        /* the terminals' wall */
+  --z-popup: 9;       /* the sheets and popovers (the archive, the quotas, More, the meeting, a tool's agents), the Undo lines */
+  --z-panel: 10;      /* the help, the quick message */
+  --z-window: 11;     /* the windows that stack, from here up (ui/stack.ts): the tools' panel, the tools' dock, the conversation */
+  --z-sidebar: 14;
+  --z-topbar: 15;
+  --z-peek: 16;       /* the folded sidebar, shown over the office while pointed at */
+  --z-tour: 19;       /* the demo's guided tour */
+  --z-modal: 20;      /* a dialog, a context menu */
+  --z-scrim: 30;      /* the search, a picture shown large */
+  /* On the page itself: the HUD over the world's canvas, the tooltips over the HUD. */
+  --z-hud: 5;
+  --z-tip: 60;
+}
+
+/* macOS "Increase contrast": the borders and frames come up, the colours stay (Apple's guidance: colours that hold in every
+   appearance and contrast setting). */
+@media (prefers-contrast: more) {
+  :root {
+    --line: rgb(255 255 255 / 22%);
+    --line-2: rgb(255 255 255 / 30%);
+    --edge: rgb(255 255 255 / 34%);
+    --edge-dim: rgb(255 255 255 / 40%);
+    --edge-strong: rgb(255 255 255 / 70%);
+    --frame: color-mix(in srgb, var(--accent) 45%, var(--surface));
+    --frame-strong: color-mix(in srgb, var(--accent) 75%, var(--surface));
+  }
+}

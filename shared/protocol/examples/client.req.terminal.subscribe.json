@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1015",
+  "method": "terminal.subscribe",
+  "params": {"sessionId":"ses_01JC8Z3KAT","cols":120,"rows":36}
+}

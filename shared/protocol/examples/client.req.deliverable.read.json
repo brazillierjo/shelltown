@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1023",
+  "method": "deliverable.read",
+  "params": {"sessionId":"ses_01JC8Z3KAT","deliverableId":"dlv_9c2e7a10b4d35f61","offset":0}
+}

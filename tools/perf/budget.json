@@ -1,0 +1,15 @@
+{
+ "about": "Performance budget per case of tools/perf/idle.py (test build, demo data, temporary HOME). A value is a ceiling: CPU in % of one core (totalCPU sums page, GPU process, host, engine and helper; the host's figure includes about 1 % for its own sampler), wake-ups per second over every process of the app, memory in MB (phys_footprint of the page). Set from the runs of #77 and #88 on an Apple M5 Pro (focused window as the governor sees it, no App Nap) with about 30 to 50 % of margin for noise (a slower Mac can exceed it with no regression: compare with a run of main on the same machine); `python3 tools/perf/idle.py --check` warns when one is exceeded. Lower a ceiling when a change makes a case cheaper. Page memory with 100 sessions (#87): the scene kept in the page's memory (#77) costs 100 to 150 MB more than a GPU-backed one, its per-frame copies being reclaimed by the garbage collector; 420 to 660 MB over 90 s at 60 fps, one run seen at 1,074 MB.",
+ "startupS": 1.0,
+ "cases": {
+  "rest": {"totalCPU": 8, "gpuCPU": 3, "wakeupsPerS": 240, "pageMoMo": 300},
+  "rest-hidden": {"totalCPU": 2.5, "pageCPU": 0.5, "wakeupsPerS": 20, "pageMoMo": 260},
+  "work": {"totalCPU": 26, "gpuCPU": 12, "wakeupsPerS": 330, "pageMoMo": 420},
+  "work-reduced": {"totalCPU": 22, "wakeupsPerS": 330},
+  "work-hidden": {"totalCPU": 2.5, "pageCPU": 0.5, "wakeupsPerS": 30},
+  "load": {"totalCPU": 72, "gpuCPU": 33, "wakeupsPerS": 420, "pageMoMo": 750},
+  "load-ungoverned": {"totalCPU": 90, "gpuCPU": 55},
+  "load-hidden": {"totalCPU": 3.5, "pageCPU": 0.5, "wakeupsPerS": 150},
+  "load-dashboard": {"totalCPU": 80, "pageMoMo": 750}
+ }
+}

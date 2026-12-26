@@ -1,0 +1,65 @@
+{
+  "type": "response",
+  "id": "c-1045",
+  "ok": true,
+  "result": {
+              "projectId": "prj_7f3a91c2",
+              "rev": 3,
+              "repoState": {
+                             "state": "unreviewed",
+                             "hooks": 0,
+                             "mcpServers": 1,
+                             "envKeys": 0,
+                             "permissionRules": 0,
+                             "reviewedAt": null
+                           },
+              "files": [
+                         {
+                           "id": "kfl_5b1c9d0e7a3f4c21",
+                           "name": "CLAUDE.md",
+                           "kind": "instructions",
+                           "agents": ["claude"],
+                           "scope": "project",
+                           "from": "CLAUDE.md",
+                           "importedBy": null,
+                           "state": "needs_approval",
+                           "bytes": 1840,
+                           "modifiedAt": 1793933600000,
+                           "previewable": true
+                         },
+                         {
+                           "id": "kfl_8e2a6f4b19c07d35",
+                           "name": "AGENTS.md",
+                           "kind": "instructions",
+                           "agents": ["codex"],
+                           "scope": "project",
+                           "from": "AGENTS.md",
+                           "importedBy": null,
+                           "state": "read",
+                           "bytes": 920,
+                           "modifiedAt": 1793847200000,
+                           "previewable": true
+                         }
+                       ],
+              "filesTruncated": false,
+              "items": [
+                         {
+                           "id": "knw_01JC9KNOW0",
+                           "kind": "instructions",
+                           "title": "House style",
+                           "text": "Answer in French. Keep commit messages in English.",
+                           "bytes": 51,
+                           "enabled": true,
+                           "agents": "both",
+                           "redactions": 0,
+                           "createdAt": 1794016400000,
+                           "updatedAt": 1794016400000,
+                           "delivery": {"claude":"sent","codex":"sent"}
+                         }
+                       ],
+              "limits": {"maxItems":16,"maxItemBytes":32768,"maxTotalBytes":98304},
+              "sent": {"claude":{"items":1,"bytes":51},"codex":{"items":1,"bytes":51}},
+              "codexProfile": {"state":"current","name":"shelltown-7f3a91c2"},
+              "sessions": [{"sessionId":"ses_01JC8Z3KAT","provider":"claude","status":"current","rev":3}]
+            }
+}

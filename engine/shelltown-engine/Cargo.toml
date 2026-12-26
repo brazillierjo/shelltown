@@ -1,0 +1,76 @@
+[package]
+name = "shelltown-engine"
+description = "Shelltown local engine: single model, adapters, NDJSON protocol."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "shelltown-engine"
+path = "src/main.rs"
+
+[features]
+default = []
+# Development channel: WebSocket on 127.0.0.1, random token, Host and Origin checks. Absent from the final build.
+dev-ws = ["dep:tungstenite"]
+# Options reserved for tests: --claude-home, --data-dir, --claude-bin, --count-only… Absent from the final build.
+test-tools = ["shelltown-core/test-hooks"]
+
+[dependencies]
+shelltown-core = { path = "../shelltown-core" }
+shelltown-store = { path = "../shelltown-store" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+libc.workspace = true
+rusqlite.workspace = true
+tokio.workspace = true
+tungstenite = { workspace = true, optional = true }
+
+[dev-dependencies]
+libc.workspace = true
+serde_json.workspace = true
+
+[[test]]
+name = "protocol"
+required-features = ["test-tools"]
+
+[[test]]
+name = "demo"
+required-features = ["test-tools"]
+
+[[test]]
+name = "local_adapter"
+required-features = ["test-tools"]
+
+[[test]]
+name = "security"
+required-features = ["test-tools"]
+
+[[test]]
+name = "dev_ws"
+required-features = ["dev-ws", "test-tools"]
+
+[[test]]
+name = "banc"
+required-features = ["test-tools"]
+
+[[test]]
+name = "blocked_paths"
+required-features = ["test-tools"]
+
+[[test]]
+name = "old_data"
+required-features = ["test-tools"]
+
+[[test]]
+name = "continuity"
+required-features = ["test-tools"]
+
+[[test]]
+name = "mcp"
+required-features = ["test-tools"]
+
+[lints]
+workspace = true

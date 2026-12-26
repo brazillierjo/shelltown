@@ -1,0 +1,30 @@
+{
+  "type": "response",
+  "id": "c-1024",
+  "ok": true,
+  "result": {
+              "entries": [
+                           {
+                             "id": 1,
+                             "at": 1794020000000,
+                             "kind": "hook",
+                             "title": "PreToolUse",
+                             "status": null,
+                             "input": "Bash",
+                             "output": null,
+                             "durationMs": null
+                           },
+                           {
+                             "id": 2,
+                             "at": 1794020000000,
+                             "kind": "tool",
+                             "title": "Bash",
+                             "status": "done",
+                             "input": "npm test",
+                             "output": "Tests: 42 passed",
+                             "durationMs": 4120
+                           }
+                         ],
+              "dropped": 0
+            }
+}

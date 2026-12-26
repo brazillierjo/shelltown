@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1078",
+  "method": "terminal.openPath",
+  "params": {"subscriptionId":"sub_01JC95TERM","text":"src/main.rs:42"}
+}

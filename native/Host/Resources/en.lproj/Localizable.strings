@@ -1,0 +1,92 @@
+/* Application menu */
+"menu.about" = "About %@";
+"menu.services" = "Services";
+"menu.hide" = "Hide %@";
+"menu.hideOthers" = "Hide Others";
+"menu.showAll" = "Show All";
+"menu.quit" = "Quit %@";
+
+/* Edit */
+"menu.edit" = "Edit";
+"menu.undo" = "Undo";
+"menu.redo" = "Redo";
+"menu.cut" = "Cut";
+"menu.copy" = "Copy";
+"menu.paste" = "Paste";
+"menu.selectAll" = "Select All";
+
+/* View */
+"menu.view" = "View";
+"menu.fullscreen" = "Enter Full Screen";
+
+/* Window */
+"menu.window" = "Window";
+"menu.minimize" = "Minimize";
+"menu.zoom" = "Zoom";
+"menu.close" = "Close";
+"menu.showWindow" = "Show %@";
+"menu.bringAll" = "Bring All to Front";
+
+/* Asked before opening a link */
+"link.title" = "Open this link in your browser?";
+"link.details" = "Host: %@\n\nFull address:\n%@";
+"link.idn" = "This domain name contains international characters: check that it isn't impersonating another domain.";
+"link.cancel" = "Cancel";
+"link.open" = "Open";
+"browser.dialog.title" = "The page at %@ says:";
+"browser.dialog.ok" = "OK";
+"browser.dialog.cancel" = "Cancel";
+"browser.dialog.stop" = "Stop this page’s dialogs";
+"browser.notice.download" = "This page started a download. Shelltown’s browser does not download files.";
+"browser.notice.password" = "This page asks for a password. Shelltown’s browser does not take passwords.";
+"browser.notice.open" = "Open in Your Browser";
+"browser.notice.close" = "Close";
+"browser.notice.dialogs" = "This page’s dialogs are not shown.";
+"browser.notice.showDialogs" = "Show Them Again";
+
+"menu.settings" = "Settings…";
+"settings.title" = "Settings";
+
+/* Go menu */
+"menu.go" = "Go";
+"menu.go.search" = "Search…";
+"menu.go.new" = "New Session…";
+"menu.go.waiting" = "Next Agent Waiting";
+"menu.go.legend" = "Help";
+"menu.go.dashboard" = "Project Dashboard";
+"menu.go.terminals" = "All Terminals";
+"menu.go.sidebar" = "Show or Hide the Sidebar";
+
+/* Asked before quitting while work is running */
+"quit.title" = "Quit %@ and stop its running work?";
+"quit.intro" = "Quitting now stops:";
+"quit.sessions" = "Sessions working or waiting: %d";
+"quit.meetings" = "Meetings in progress: %d";
+"quit.outro" = "Sessions in a terminal or in Claude Desktop keep running. A stopped session resumes from its window.";
+"quit.unknown.title" = "%@ could not check what is running";
+"quit.unknown.body" = "Quitting may stop working sessions. Those in a terminal or in Claude Desktop keep running.";
+"quit.confirm" = "Quit and Stop Them";
+"quit.confirmUnknown" = "Quit Anyway";
+"quit.cancel" = "Cancel";
+"launch.stillQuitting.title" = "%@ is still quitting";
+"launch.stillQuitting.body" = "The previous %@ has not finished quitting yet. Wait a moment, then open %@ again.";
+"launch.stillQuitting.ok" = "OK";
+
+"quit.queuedMessages" = "Messages waiting for delivery: %d";
+
+/* About panel and Help menu */
+"about.text" = "Free and open source. Independent of Anthropic and OpenAI.";
+"menu.help" = "Help";
+"menu.help.report" = "Report a Problem…";
+"menu.help.repository" = "%@ on GitHub";
+"menu.help.tour" = "Replay the Demo Tour";
+"menu.help.acknowledgements" = "Acknowledgements";
+
+/* The Manhattan view's weather (Weather.swift, WeatherPolicy.swift) */
+"settings.weather.section" = "Weather";
+"settings.weather.on" = "Weather on the Manhattan view";
+"settings.weather.on.help" = "Off, nothing is sent. On, the city you type goes to Apple to find it, and its position, rounded to about 11 km, goes to MET Norway at most every 30 minutes while the Manhattan view shows. Nothing else. Weather data from MET Norway (CC BY 4.0).";
+"settings.weather.city" = "City";
+"settings.weather.city.placeholder" = "Type a city";
+"settings.weather.place" = "Place";
+"settings.weather.notFound" = "Not found";

@@ -1,0 +1,13 @@
+{
+  "type": "request",
+  "id": "c-1031",
+  "method": "meeting.create",
+  "params": {
+              "subject": "Faut-il découper le module de synchronisation ?",
+              "projectId": "prj_a41f90c2",
+              "agents": [{"role":"Architecte"},{"role":"Relecteur"}],
+              "maxTurns": 12,
+              "model": "haiku",
+              "idempotencyKey": "mt-01JC95E2U6"
+            }
+}

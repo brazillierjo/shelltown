@@ -1,0 +1,6 @@
+"NSAppleEventsUsageDescription" = "요청하면 이 앱이 에이전트의 터미널 창을 맨 앞으로 가져와요.";
+"NSDocumentsFolderUsageDescription" = "이 앱은 에이전트를 프로젝트별로 묶기 위해 프로젝트의 .git 폴더를 읽어요.";
+"NSDesktopFolderUsageDescription" = "이 앱은 에이전트를 프로젝트별로 묶기 위해 프로젝트의 .git 폴더를 읽어요.";
+"NSDownloadsFolderUsageDescription" = "이 앱은 에이전트를 프로젝트별로 묶기 위해 프로젝트의 .git 폴더를 읽어요.";
+"NSMicrophoneUsageDescription" = "이 앱은 에이전트에게 받아쓰기할 때 음성을 듣고, 에이전트의 CLI가 터미널에서 마이크를 사용할 수 있게 해요.";
+"NSSpeechRecognitionUsageDescription" = "이 앱은 에이전트에게 받아쓰기한 내용을 이 Mac에서 텍스트로 바꿔요.";

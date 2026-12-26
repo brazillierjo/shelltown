@@ -1,0 +1,24 @@
+[package]
+name = "shelltown-hook"
+description = "Shelltown hook command: submits a request to the engine and waits for its own answer. No decision here."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "shelltown-hook"
+path = "src/main.rs"
+
+[features]
+default = []
+# Socket path passed as an argument (--socket). Absent from the final build: the hook reads neither an environment variable nor a path argument there.
+test-tools = []
+
+[dependencies]
+serde_json.workspace = true
+sha2.workspace = true
+libc.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,32 @@
+{
+  "type": "event",
+  "seq": 40156,
+  "at": 1794020000160,
+  "event": "permission.requested",
+  "data": {
+            "permission": {
+                            "id": "prm_5f0c9a7e2b1d48c6a3e7d90b1c2f6a48",
+                            "sessionId": "ses_01JC8Z9LOC",
+                            "subagentId": null,
+                            "state": "pending",
+                            "toolName": "Bash",
+                            "toolLabel": "Terminal",
+                            "icon": "terminal",
+                            "mcpServer": null,
+                            "summary": "npm run build",
+                            "risk": "risky",
+                            "requestedAt": 1794019988000,
+                            "expiresAt": 1794020108000,
+                            "resolvedAt": null,
+                            "resolvedBy": null,
+                            "decidable": {
+                                           "allowed": true,
+                                           "modes": ["native_surface"],
+                                           "reason": {
+                                                       "code": "cap.approve.surface",
+                                                       "text": "La décision se prend sur la surface native. La demande normale reste active dans le terminal : la première réponse gagne."
+                                                     }
+                                         }
+                          }
+          }
+}

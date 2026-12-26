@@ -1,0 +1,11 @@
+{
+  "type": "request",
+  "id": "c-1008",
+  "method": "session.customize",
+  "params": {
+              "sessionId": "ses_01JC8Z3KAT",
+              "role": "Architecte",
+              "look": {"skin":2,"hair":5,"style":"bun","shirt":6,"pants":1,"accessory":"glasses","tie":3},
+              "desk": ["plant","mug"]
+            }
+}

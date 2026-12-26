@@ -1,0 +1,20 @@
+[package]
+name = "shelltown-core"
+description = "Protocol types and pure logic of the Shelltown engine: no network I/O, no process."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+# Reserved for engine tests: makes opening a file blocking, like one that a system prompt leaves pending.
+test-hooks = []
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+libc.workspace = true
+
+[lints]
+workspace = true

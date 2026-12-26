@@ -1,0 +1,26 @@
+# pre-push: full, for the parts the branch changes compared with origin/main (or with what the remote already has).
+# The full engine test (--features test-tools, ~2 min) and the native host (tests/host) stay in the PR checklist.
+# Details: CONTRIBUTING.md
+. .husky/lib.sh
+ZERO=0000000000000000000000000000000000000000
+FILES=""
+while read -r _local_ref local_sha _remote_ref remote_sha; do
+  [ "$local_sha" = "$ZERO" ] && continue                      # branch deletion: nothing to check
+  base=""
+  [ "$remote_sha" != "$ZERO" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null && base=$remote_sha
+  [ -z "$base" ] && base=$(git merge-base origin/main "$local_sha" 2>/dev/null || true)
+  if [ -z "$base" ]; then FILES="$FILES
+web/ engine/ shared/protocol/"; continue; fi                  # no comparison point: check everything
+  FILES="$FILES
+$(git diff --name-only "$base" "$local_sha")"
+done
+
+touches '^(web|scripts)/' && { need_web; step "web: tests" sh -c 'cd web && npm test --silent'; }
+touches '^shared/protocol/' && { need node "Install Node 24: brew install node@24"; step "protocol: check.mjs" node shared/protocol/check.mjs; }
+if touches '^engine/'; then
+  need_rust
+  step "engine: clippy" sh -c 'cd engine && cargo clippy --workspace --all-targets -- -D warnings'
+  step "engine: shelltown-core and shelltown-store tests" sh -c 'cd engine && cargo test -q -p shelltown-core -p shelltown-store'
+  step "engine: unit tests" sh -c 'cd engine && cargo test -q -p shelltown-engine --bin shelltown-engine'
+fi
+exit 0

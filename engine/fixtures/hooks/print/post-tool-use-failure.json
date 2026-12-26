@@ -1,0 +1,17 @@
+{
+ "session_id": "a9a5b089-0613-433c-9a4d-334bc41b3a81",
+ "transcript_path": "/Users/example/.claude/projects/-Users-example-projets-demo/a9a5b089-0613-433c-9a4d-334bc41b3a81.jsonl",
+ "cwd": "/Users/example/projets/demo",
+ "prompt_id": "196e1b5f-0fba-4f9d-91e9-1c9f7fc6204c",
+ "permission_mode": "default",
+ "hook_event_name": "PostToolUseFailure",
+ "tool_name": "Bash",
+ "tool_input": {
+  "command": "cat missing-file.txt",
+  "description": "probe"
+ },
+ "tool_use_id": "toolu_mock_4ba0f432b31d4c4c",
+ "error": "Exit code 1\ncat: missing-file.txt: No such file or directory",
+ "is_interrupt": false,
+ "duration_ms": 8
+}

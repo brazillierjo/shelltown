@@ -1,0 +1,8 @@
+{
+ "agentType": "general-purpose",
+ "description": "Sous-agent test",
+ "toolUseId": "toolu_mock_30a84ab054cb4a6c",
+ "spawnDepth": 1,
+ "requestShape": "background",
+ "requestNonInteractive": true
+}

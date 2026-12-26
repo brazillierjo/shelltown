@@ -1,0 +1,39 @@
+{
+  "type": "response",
+  "id": "c-1014",
+  "ok": true,
+  "result": {
+              "hits": [
+                        {
+                          "kind": "message",
+                          "score": 8.2,
+                          "title": "Refonte du cache",
+                          "snippet": [
+                                       {"text":"Les tests du ","match":false},
+                                       {"text":"cache","match":true},
+                                       {"text":" passent.","match":false}
+                                     ],
+                          "at": 1794019958000,
+                          "sessionId": "ses_01JC8Z3KAT",
+                          "messageId": "msg_01JC93A002",
+                          "role": "assistant",
+                          "roomId": "rom_atlas",
+                          "projectId": "prj_7f3a91c2"
+                        },
+                        {
+                          "kind": "session",
+                          "score": 5.1,
+                          "title": "Refonte du cache",
+                          "snippet": [{"text":"Refonte du ","match":false},{"text":"cache","match":true}],
+                          "at": 1794018200000,
+                          "sessionId": "ses_01JC8Z3KAT",
+                          "messageId": null,
+                          "role": null,
+                          "roomId": "rom_atlas",
+                          "projectId": "prj_7f3a91c2"
+                        }
+                      ],
+              "nextCursor": null,
+              "indexing": false
+            }
+}

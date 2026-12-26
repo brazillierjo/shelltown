@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1046",
+  "method": "knowledge.file",
+  "params": {"projectId":"prj_7f3a91c2","fileId":"kfl_5b1c9d0e7a3f4c21"}
+}

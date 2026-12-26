@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1009",
+  "method": "session.rename",
+  "params": {"sessionId":"ses_01JC8Z3KAT","title":"Cache, seconde passe"}
+}

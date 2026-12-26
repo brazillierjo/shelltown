@@ -1,0 +1,11 @@
+{
+  "type": "gesture.submit",
+  "gestureId": "ges_01JC91FOLD",
+  "fingerprint": {
+                   "algo": "sha256-jcs-v1",
+                   "value": "418636b029607edd138ee168d740e643fb1d4c0e6b0c385c2f3b2835261ecf3b"
+                 },
+  "action": "confirm",
+  "evidence": {"input":"hardware","armedMs":5400,"fullyDisplayed":true},
+  "folderPath": null
+}

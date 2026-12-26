@@ -1,0 +1,41 @@
+{
+  "type": "response",
+  "id": "c-1018",
+  "ok": true,
+  "result": {
+              "items": [
+                         {
+                           "sessionId": "ses_01JC8Z3KAT",
+                           "sessionTitle": "Write the summary",
+                           "deliverable": {
+                                            "id": "dlv_3f9a1c0e22b7d4a8",
+                                            "path": {
+                                                      "display": "reports/summary.md",
+                                                      "scope": "project",
+                                                      "ref": null
+                                                    },
+                                            "kind": "document",
+                                            "format": "md",
+                                            "preview": "markdown",
+                                            "artifact": null,
+                                            "versions": [
+                                                          {
+                                                            "n": 1,
+                                                            "messageId": "msg_01JC95C",
+                                                            "at": 1794020000000,
+                                                            "how": "rewrite",
+                                                            "content": "full",
+                                                            "text": null
+                                                          }
+                                                        ],
+                                            "versionsOmitted": 0,
+                                            "lastAt": 1794020000000,
+                                            "openable": true
+                                          }
+                         }
+                       ],
+              "omitted": 0,
+              "sessionsRead": 1,
+              "sessionsOmitted": 0
+            }
+}

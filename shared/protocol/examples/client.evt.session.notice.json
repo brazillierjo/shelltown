@@ -1,0 +1,20 @@
+{
+  "type": "event",
+  "seq": 40144,
+  "at": 1794020000040,
+  "event": "session.notice",
+  "data": {
+            "sessionId": "ses_01JC8Z3KAT",
+            "notice": {
+                        "id": "msg_01JC93N002",
+                        "at": 1794019700000,
+                        "level": "info",
+                        "label": {
+                                   "code": "notice.handover_to",
+                                   "text": "Transmis à Codex",
+                                   "params": {"agent":"Codex"}
+                                 },
+                        "link": {"sessionId":"ses_01JC8Z9LOC"}
+                      }
+          }
+}

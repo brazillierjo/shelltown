@@ -1,0 +1,38 @@
+[
+ {
+  "id": "e88afb77",
+  "cwd": "/Users/example/projets/demo",
+  "kind": "background",
+  "startedAt": 1794013415103,
+  "sessionId": "e88afb77-e6a7-4add-8ed0-dc38208d04f7",
+  "name": "pb1",
+  "state": "done"
+ },
+ {
+  "id": "a6454813",
+  "cwd": "/Users/example/projets/demo",
+  "kind": "background",
+  "startedAt": 1794013432348,
+  "sessionId": "a6454813-493b-4ee3-862f-0b60e836d8d7",
+  "name": "pb2",
+  "state": "done"
+ },
+ {
+  "id": "289b0020",
+  "cwd": "/Users/example/projets/demo",
+  "kind": "background",
+  "startedAt": 1794013438607,
+  "sessionId": "289b0020-dc00-408c-ace5-42c7e72d674d",
+  "name": "pb5",
+  "state": "done"
+ },
+ {
+  "id": "28115567",
+  "cwd": "/Users/example/projets/demo",
+  "kind": "background",
+  "startedAt": 1794013450641,
+  "sessionId": "28115567-ae3e-4f64-8867-6489da5f668f",
+  "name": "reponse annexe simulee.",
+  "state": "done"
+ }
+]

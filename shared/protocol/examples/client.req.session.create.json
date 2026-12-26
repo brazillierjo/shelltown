@@ -1,0 +1,15 @@
+{
+  "type": "request",
+  "id": "c-1003",
+  "method": "session.create",
+  "params": {
+              "source": "claude-spawned",
+              "idempotencyKey": "cr-01JC94A7Q2",
+              "projectId": "prj_7f3a91c2",
+              "prompt": "Relis le module de cache.",
+              "title": "Relecture du cache",
+              "model": "haiku",
+              "permissionMode": "manual",
+              "worktree": false
+            }
+}

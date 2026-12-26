@@ -1,0 +1,10 @@
+{
+  "type": "event",
+  "seq": 40145,
+  "at": 1794020000050,
+  "event": "session.removed",
+  "data": {
+            "sessionId": "ses_demo0042",
+            "reason": {"code":"session.removed.demo","text":"Fin de la simulation"}
+          }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1034",
+  "method": "project.archive",
+  "params": {"projectId":"prj_b20e44d1","archived":true}
+}

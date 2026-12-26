@@ -1,0 +1,6 @@
+{
+  "type": "decision.submit",
+  "permissionId": "prm_5f0c9a7e2b1d48c6a3e7d90b1c2f6a48",
+  "behavior": "allow",
+  "evidence": {"input":"hardware","armedMs":3120,"fullyDisplayed":true}
+}

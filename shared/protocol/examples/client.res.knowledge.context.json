@@ -1,0 +1,14 @@
+{
+  "type": "response",
+  "id": "c-1049",
+  "ok": true,
+  "result": {
+              "agent": "claude",
+              "rev": 3,
+              "text": "# Project notes chosen in Shelltown\n\n## Instructions: House style\n\nAnswer in French. Keep commit messages in English.\n",
+              "bytes": 113,
+              "items": 1,
+              "leftOut": 0,
+              "delivery": "launch"
+            }
+}

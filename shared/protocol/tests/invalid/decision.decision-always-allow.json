@@ -1,0 +1,10 @@
+{
+  "type": "decision.submit",
+  "permissionId": "prm_5f0c9a7e2b1d48c6a3e7d90b1c2f6a48",
+  "fingerprint": {
+                   "algo": "sha256-jcs-v1",
+                   "value": "5bd78b81d7556546aabec05c6607ac994ab7391de9e59c27a50d8d5231d918af"
+                 },
+  "behavior": "always",
+  "evidence": {"input":"hardware","armedMs":3120,"fullyDisplayed":true}
+}

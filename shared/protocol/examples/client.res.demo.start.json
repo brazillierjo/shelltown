@@ -1,0 +1,6 @@
+{
+  "type": "response",
+  "id": "c-1068",
+  "ok": true,
+  "result": {"demo":{"active":true,"scenario":"load-100-30","seed":42,"speed":1,"startedAt":1794020000000}}
+}

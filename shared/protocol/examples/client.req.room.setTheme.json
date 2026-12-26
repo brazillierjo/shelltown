@@ -1,0 +1,1 @@
+{"type":"request","id":"c-1030","method":"room.setTheme","params":{"roomId":"rom_quai","theme":"bistrot"}}

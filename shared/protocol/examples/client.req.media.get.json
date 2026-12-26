@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1065",
+  "method": "media.get",
+  "params": {"mediaId":"med_01JC92IMG0","offset":0,"length":12}
+}

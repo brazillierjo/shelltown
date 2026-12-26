@@ -1,0 +1,11 @@
+{
+  "type": "request",
+  "id": "x3",
+  "method": "session.create",
+  "params": {
+              "source": "claude-spawned",
+              "idempotencyKey": "cr-01JC94A7Q2",
+              "projectId": "prj_7f3a91c2",
+              "permissionMode": "dontAsk"
+            }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1092",
+  "method": "mcp.setup",
+  "params": {"agent":"claude","idempotencyKey":"mcp-setup-01JC94"}
+}

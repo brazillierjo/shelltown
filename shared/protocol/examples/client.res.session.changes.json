@@ -1,0 +1,69 @@
+{
+  "type": "response",
+  "id": "c-1016",
+  "ok": true,
+  "result": {
+              "files": [
+                         {
+                           "path": {"display":"src/session/store.ts","scope":"project","ref":null},
+                           "change": "modify",
+                           "added": 2,
+                           "removed": 1,
+                           "edits": 1,
+                           "lastAt": 1794020000000,
+                           "language": "typescript",
+                           "hunks": [
+                                      {
+                                        "edit": 1,
+                                        "positioned": false,
+                                        "oldStart": 1,
+                                        "oldLines": 1,
+                                        "newStart": 1,
+                                        "newLines": 2,
+                                        "lines": [
+                                                   "-const TTL = 1800;",
+                                                   "+// Thirty minutes, in seconds.",
+                                                   "+const TTL = 30 * 60;"
+                                                 ]
+                                      }
+                                    ],
+                           "truncated": false
+                         }
+                       ],
+              "checks": [
+                          {
+                            "messageId": "msg_01JC95A",
+                            "command": "npm test",
+                            "kind": "test",
+                            "outcome": "failed",
+                            "exitCode": 1,
+                            "at": 1794020000000,
+                            "durationMs": 4120,
+                            "summary": "Exit code 1",
+                            "tail": "1 failing\n  expected 1800, got 1799"
+                          }
+                        ],
+              "filesOmitted": 0,
+              "checksOmitted": 0,
+              "partial": false,
+              "headRev": 42,
+              "pullRequests": [
+                                {
+                                  "kind": "pull",
+                                  "owner": "acme",
+                                  "repo": "widgets",
+                                  "number": 128,
+                                  "branch": null,
+                                  "lastAt": 1794020000000
+                                },
+                                {
+                                  "kind": "new",
+                                  "owner": "acme",
+                                  "repo": "tools",
+                                  "number": null,
+                                  "branch": "feat/cache",
+                                  "lastAt": 1794016400000
+                                }
+                              ]
+            }
+}

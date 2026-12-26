@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "x2",
+  "method": "permission.openSurface",
+  "params": {"permissionId":"prm_5f0c9a7e2b1d48c6a3e7d90b1c2f6a48","behavior":"allow"}
+}

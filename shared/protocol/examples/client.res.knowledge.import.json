@@ -1,0 +1,27 @@
+{
+  "type": "response",
+  "id": "c-1044",
+  "ok": true,
+  "result": {
+              "status": "needs_gesture",
+              "gesture": {
+                           "id": "ges_01JC91FOLD",
+                           "kind": "file_pick",
+                           "state": "pending",
+                           "label": {
+                                      "code": "gesture.folder_pick",
+                                      "text": "Choisir un dossier sur la surface native"
+                                    },
+                           "sessionId": null,
+                           "projectId": null,
+                           "requestedBy": {
+                                            "kind": "principal",
+                                            "principalId": "prn_local",
+                                            "connectionId": "con_01JC8ZHOST"
+                                          },
+                           "createdAt": 1794020000000,
+                           "expiresAt": 1794020300000,
+                           "resolvedAt": null
+                         }
+            }
+}

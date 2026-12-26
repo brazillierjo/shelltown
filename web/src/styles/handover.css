@@ -1,0 +1,37 @@
+/* Handover dialog (issue #42): the note the person reads, edits and sends. Tokens only (decision 0012). */
+.hand { display: grid; gap: 10px; }
+.hand-intro { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--text-hi); font-weight: 600; }
+.hand-intro .help-q { margin-left: auto; }
+.hand-note { box-sizing: border-box; width: 100%; min-height: 260px; max-height: 50vh; padding: 10px 12px; border: 0; background: var(--well); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); font: 13px/1.5 var(--mono); resize: vertical; }
+.hand-note:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hand-foot { display: flex; justify-content: flex-end; }
+.hand-choice { margin: 0; padding: 8px 10px; border: 1px solid var(--alert); background: var(--surface-2); }
+.hand-choice legend { padding: 0 4px; color: var(--alert); font-weight: 700; }
+.hand-radio { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; color: var(--text); font-size: 13px; line-height: 1.4; cursor: pointer; }
+.hand-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.hand-obj { box-sizing: border-box; width: 100%; padding: 8px 10px; border: 0; background: var(--well); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); font: 13px/1.45 var(--font); resize: vertical; }
+.hand-obj:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hand-obj:disabled, .hand-sections:disabled { opacity: 0.6; }
+/* One section per line, its "nothing to send" at the end of the same line (two columns wrapped every label in German). */
+.hand-sections { margin: 0; padding: 8px 10px; border: 0; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-2); display: grid; gap: 2px; }
+.hand-sections legend { padding: 0 4px; color: var(--text-hi); font-weight: 600; }
+.hand-sec { display: flex; align-items: flex-start; gap: 8px; padding: 3px 0; color: var(--text); font-size: 13px; line-height: 1.4; cursor: pointer; }
+.hand-sec input:disabled + span { color: var(--text-3); }
+.hand-hint { margin-left: auto; color: var(--text-3); font-size: 12px; white-space: nowrap; }
+.hand-edited { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.hand-edited .memnote { margin: 0; }
+.hand-options { display: grid; gap: 8px; }
+.hand-options:empty, .hand-extra:empty { display: none; }
+.hand-wt { display: grid; gap: 2px; padding: 8px 10px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+.hand-wt .memnote { margin: 0 0 0 26px; }
+.hand-extra { display: grid; gap: 8px; }
+/* Feedback panel: the points a reviewer left, which are open, which were handed back. */
+.fb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.fb-item { display: grid; grid-template-columns: 1fr auto auto; align-items: start; gap: 8px; padding: 6px 10px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+.fb-item.sent, .fb-item.resolved { opacity: 0.75; }
+.fb-text { overflow-wrap: anywhere; }
+.fb-place { color: var(--text-2); font: 600 12px var(--mono); }
+.fb-state { align-self: center; padding: 1px 8px; background: var(--veil-2); color: var(--text-2); font: 600 11px var(--font); white-space: nowrap; }
+.fb-state.open { color: var(--alert); }
+.fb-none { padding: 8px 10px; color: var(--text-2); }
+@media (max-width: 560px) { .fb-item { grid-template-columns: 1fr; } }

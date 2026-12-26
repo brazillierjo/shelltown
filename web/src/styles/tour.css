@@ -1,0 +1,22 @@
+/* The guided tour of the demo (web/src/ui/tour.ts, issue #69): a brass frame around one zone, the rest of the window under the
+   scrim, and a caption plate beside the frame. The layer takes the pointer: during the tour the office is looked at, not clicked.
+   The frame is the pointed-at ring (--ring-brass: four bars outside the box, one pixel notched at each corner); the scrim is a
+   hard spread around it, never a blur. From one zone to the next the frame glides (200 ms, ease-out); reduced motion: it jumps. */
+/* Over the whole window, the panels docked on the right included, as the dialogs: a step frames a conversation's status bar there. */
+.tour { position: fixed; inset: 0; right: calc(-1 * var(--dock)); z-index: var(--z-tour); pointer-events: auto; }
+.tour-frame { position: absolute; top: 0; left: 0; box-shadow: var(--ring-brass), 0 0 0 200vmax var(--scrim); pointer-events: none; }
+.tour.glide :is(.tour-frame, .tour-cap) { transition: transform 200ms var(--ease-out), width 200ms var(--ease-out), height 200ms var(--ease-out); }
+.tour-cap {
+  position: absolute; top: 0; left: 0; box-sizing: border-box; width: min(360px, calc(100% - 32px)); padding: 12px 14px;
+  background: var(--surface); box-shadow: var(--ring-strong), var(--float); animation: fade 160ms var(--ease-out);
+}
+.tour-cap.end { width: min(560px, calc(100% - 32px)); }
+/* The last step's buttons stay on one row, never one left alone below the others. */
+.tour-cap.end .tour-actions { flex-wrap: nowrap; }
+.tour-cap.end .tour-actions .btn { white-space: nowrap; }
+.tour-head { display: flex; align-items: baseline; gap: 10px; }
+.tour-name { font: 750 15px/1.2 var(--font); color: var(--text-hi); }
+.tour-n { margin-left: auto; font: 500 12px/1 var(--font); color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tour-t { margin: 6px 0 12px; font-size: 13px; line-height: 1.45; color: var(--text); }
+.tour-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tour-gap { flex: 1; }

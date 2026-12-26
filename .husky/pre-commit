@@ -1,0 +1,28 @@
+# pre-commit: fast, only checks what the staged files touch (a commit that touches neither runs nothing).
+# Details: CONTRIBUTING.md
+. .husky/lib.sh
+FILES=$(git diff --cached --name-only --diff-filter=ACMR)
+
+if touches '^(web|scripts)/'; then
+  need_web
+  step "web: typecheck" sh -c 'cd web && npm run --silent typecheck'
+  step "web: lint (eslint)" sh -c 'cd web && npm run --silent lint'
+  step "web: unused code (knip)" sh -c 'cd web && npm run --silent knip'
+fi
+if touches '^(VERSION|CHANGELOG\.md|engine/Cargo\.(toml|lock)|engine/[^/]+/Cargo\.toml|web/package(-lock)?\.json)$'; then
+  need node "Install Node 24: brew install node@24"
+  step "version: check-version.mjs" node scripts/check-version.mjs
+fi
+if touches '^(web/src/locales|engine/shelltown-core/locales|native/(Host|Notch)/Resources)/|^scripts/check-register\.mjs$'; then
+  need node "Install Node 24: brew install node@24"
+  step "texts: form of address (check-register.mjs)" node scripts/check-register.mjs
+fi
+if touches '^shared/protocol/'; then
+  need node "Install Node 24: brew install node@24"
+  step "protocol: check.mjs" node shared/protocol/check.mjs
+fi
+if touches '^engine/'; then
+  need_rust
+  step "engine: cargo fmt --check" sh -c 'cd engine && cargo fmt --check'
+fi
+exit 0

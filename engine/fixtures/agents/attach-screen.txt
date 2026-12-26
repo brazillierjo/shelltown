@@ -1,0 +1,52 @@
+===== SNAPSHOT attach14 t=+14.01s =====
+
+ ▐▛███▛█   Claude Code v2.1.292
+▝▜██████▀  Haiku 4.5 · API Usage Billing
+ ▝▝   ▝▝   /Users/example/projets/demo
+
+
+❯ SCENARIO:bg1 Execute ./probe.sh sleep25 puis reponds.
+
+⏺ Je commence.
+
+⏺ Running 1 shell command · 16s…
+  ⎿  $ ./probe.sh sleep25 (16s · 2 lines)
+     (ctrl+b to run in background)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+✽ Crystallizing… (17s · ↓ 57 tokens)
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── probe-bg ─
+❯
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏸ manual mode on · ← for agents · esc to interrupt
+

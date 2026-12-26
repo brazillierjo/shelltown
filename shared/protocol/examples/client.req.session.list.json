@@ -1,0 +1,1 @@
+{"type":"request","id":"c-1001","method":"session.list","params":{"archived":true,"limit":50}}

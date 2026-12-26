@@ -1,0 +1,23 @@
+{
+  "type": "response",
+  "id": "c-1046",
+  "ok": true,
+  "result": {
+              "file": {
+                        "id": "kfl_5b1c9d0e7a3f4c21",
+                        "name": "CLAUDE.md",
+                        "kind": "instructions",
+                        "agents": ["claude"],
+                        "scope": "project",
+                        "from": "CLAUDE.md",
+                        "importedBy": null,
+                        "state": "needs_approval",
+                        "bytes": 1840,
+                        "modifiedAt": 1793933600000,
+                        "previewable": true
+                      },
+              "text": "# Project notes\n\nRun `npm test` before every push.",
+              "truncated": false,
+              "redactions": 0
+            }
+}

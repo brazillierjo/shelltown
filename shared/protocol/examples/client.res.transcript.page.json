@@ -1,0 +1,270 @@
+{
+  "type": "response",
+  "id": "c-1011",
+  "ok": true,
+  "result": {
+              "messages": [
+                            {
+                              "id": "msg_01JC93H001",
+                              "sessionId": "ses_01JC8Z3KAT",
+                              "rev": 40115,
+                              "ordinal": 83,
+                              "role": "human",
+                              "origin": "shelltown",
+                              "author": {"kind":"human","principalId":"prn_local","label":null},
+                              "subagentId": null,
+                              "createdAt": 1794019940000,
+                              "completedAt": 1794019940000,
+                              "status": "complete",
+                              "delivery": "started",
+                              "model": null,
+                              "usage": null,
+                              "redactions": 0,
+                              "blocks": [
+                                          {
+                                            "kind": "text",
+                                            "format": "plain",
+                                            "text": "Lance les tests puis montre-moi le diff.",
+                                            "truncated": false,
+                                            "fullMedia": null
+                                          }
+                                        ]
+                            },
+                            {
+                              "id": "msg_01JC93A002",
+                              "sessionId": "ses_01JC8Z3KAT",
+                              "rev": 40120,
+                              "ordinal": 84,
+                              "role": "assistant",
+                              "origin": "model",
+                              "author": {"kind":"agent","principalId":null,"label":null},
+                              "subagentId": null,
+                              "createdAt": 1794019942000,
+                              "completedAt": 1794019960000,
+                              "status": "complete",
+                              "delivery": null,
+                              "model": "claude-haiku-4-5-20251001",
+                              "usage": {"input":3101,"output":280,"cacheRead":44000,"cacheWrite":0},
+                              "redactions": 1,
+                              "blocks": [
+                                          {
+                                            "kind": "thinking",
+                                            "text": "The tests have to run before the diff is shown."
+                                          },
+                                          {
+                                            "kind": "text",
+                                            "format": "markdown",
+                                            "text": "The tests pass. Here is the **diff**:\n\n```rust\nlet cache = Cache::new();\n```\n\nThe key `[secret masked]` was not modified.",
+                                            "truncated": false,
+                                            "fullMedia": null
+                                          },
+                                          {
+                                            "kind": "tool",
+                                            "toolUseId": "toolu_01ABCDEF",
+                                            "toolId": "tol_bash",
+                                            "name": "Bash",
+                                            "label": "Terminal",
+                                            "icon": "terminal",
+                                            "mcpServer": null,
+                                            "status": "done",
+                                            "startedAt": 1794019948000,
+                                            "endedAt": 1794019956000,
+                                            "durationMs": 8000,
+                                            "outputTiming": "live",
+                                            "input": {
+                                                       "summary": "Lance les tests",
+                                                       "blocks": [
+                                                                   {
+                                                                     "kind": "code",
+                                                                     "language": "shell",
+                                                                     "text": "npm test",
+                                                                     "path": null,
+                                                                     "truncated": false,
+                                                                     "fullMedia": null
+                                                                   }
+                                                                 ]
+                                                     },
+                                            "result": {
+                                                        "isError": false,
+                                                        "summary": "42 tests réussis",
+                                                        "exitCode": 0,
+                                                        "interrupted": false,
+                                                        "blocks": [
+                                                                    {
+                                                                      "kind": "code",
+                                                                      "language": null,
+                                                                      "text": "PASS cache.test.ts\nTests: 42 passed",
+                                                                      "path": null,
+                                                                      "truncated": true,
+                                                                      "fullMedia": {
+                                                                                     "id": "med_01JC92OUT0",
+                                                                                     "mime": "text/plain",
+                                                                                     "size": 268114,
+                                                                                     "sha256": null,
+                                                                                     "name": "sortie.txt",
+                                                                                     "origin": "tool_result",
+                                                                                     "expiresAt": null
+                                                                                   }
+                                                                    }
+                                                                  ],
+                                                        "truncated": true,
+                                                        "fullMedia": {
+                                                                       "id": "med_01JC92OUT0",
+                                                                       "mime": "text/plain",
+                                                                       "size": 268114,
+                                                                       "sha256": null,
+                                                                       "name": "sortie.txt",
+                                                                       "origin": "tool_result",
+                                                                       "expiresAt": null
+                                                                     }
+                                                      }
+                                          },
+                                          {
+                                            "kind": "tool",
+                                            "toolUseId": "toolu_01GHIJKL",
+                                            "toolId": "tol_edit",
+                                            "name": "Edit",
+                                            "label": "Modification de fichier",
+                                            "icon": "file-edit",
+                                            "mcpServer": null,
+                                            "status": "done",
+                                            "startedAt": 1794019957000,
+                                            "endedAt": 1794019957100,
+                                            "durationMs": 100,
+                                            "outputTiming": "final_only",
+                                            "input": {
+                                                       "summary": "moteur/src/cache.rs",
+                                                       "blocks": [
+                                                                   {
+                                                                     "kind": "diff",
+                                                                     "path": {
+                                                                               "display": "moteur/src/cache.rs",
+                                                                               "scope": "project",
+                                                                               "ref": "pth_01ABC"
+                                                                             },
+                                                                     "change": "modify",
+                                                                     "language": "rust",
+                                                                     "added": 1,
+                                                                     "removed": 1,
+                                                                     "binary": false,
+                                                                     "hunks": [
+                                                                                {
+                                                                                  "oldStart": 12,
+                                                                                  "oldLines": 3,
+                                                                                  "newStart": 12,
+                                                                                  "newLines": 3,
+                                                                                  "lines": [
+                                                                                             " fn taille() -> usize {",
+                                                                                             "-    64",
+                                                                                             "+    128",
+                                                                                             " }"
+                                                                                           ]
+                                                                                }
+                                                                              ],
+                                                                     "truncated": false,
+                                                                     "fullMedia": null
+                                                                   }
+                                                                 ]
+                                                     },
+                                            "result": {
+                                                        "isError": false,
+                                                        "summary": null,
+                                                        "exitCode": null,
+                                                        "interrupted": false,
+                                                        "blocks": [],
+                                                        "truncated": false,
+                                                        "fullMedia": null
+                                                      }
+                                          },
+                                          {
+                                            "kind": "image",
+                                            "state": "available",
+                                            "media": {
+                                                       "id": "med_01JC92IMG0",
+                                                       "mime": "image/png",
+                                                       "size": 48213,
+                                                       "sha256": null,
+                                                       "name": "capture.png",
+                                                       "width": 1280,
+                                                       "height": 720,
+                                                       "origin": "transcript_inline",
+                                                       "expiresAt": null
+                                                     },
+                                            "alt": "Capture du résultat",
+                                            "remoteHost": null
+                                          },
+                                          {
+                                            "kind": "image",
+                                            "state": "blocked_remote",
+                                            "media": null,
+                                            "alt": "Schéma",
+                                            "remoteHost": "images.example.com"
+                                          },
+                                          {
+                                            "kind": "file",
+                                            "state": "available",
+                                            "name": "sortie.txt",
+                                            "media": {
+                                                       "id": "med_01JC92OUT0",
+                                                       "mime": "text/plain",
+                                                       "size": 268114,
+                                                       "sha256": null,
+                                                       "name": "sortie.txt",
+                                                       "origin": "tool_result",
+                                                       "expiresAt": null
+                                                     },
+                                            "path": null
+                                          },
+                                          {
+                                            "kind": "permission",
+                                            "permission": {
+                                                            "id": "prm_5f0c9a7e2b1d48c6a3e7d90b1c2f6a48",
+                                                            "sessionId": "ses_01JC8Z9LOC",
+                                                            "subagentId": null,
+                                                            "state": "pending",
+                                                            "toolName": "Bash",
+                                                            "toolLabel": "Terminal",
+                                                            "icon": "terminal",
+                                                            "mcpServer": null,
+                                                            "summary": "npm run build",
+                                                            "risk": "risky",
+                                                            "requestedAt": 1794019988000,
+                                                            "expiresAt": 1794020108000,
+                                                            "resolvedAt": null,
+                                                            "resolvedBy": null,
+                                                            "decidable": {
+                                                                           "allowed": true,
+                                                                           "modes": ["native_surface"],
+                                                                           "reason": {
+                                                                                       "code": "cap.approve.surface",
+                                                                                       "text": "La décision se prend sur la surface native. La demande normale reste active dans le terminal : la première réponse gagne."
+                                                                                     }
+                                                                         }
+                                                          }
+                                          },
+                                          {
+                                            "kind": "notice",
+                                            "level": "info",
+                                            "label": {
+                                                       "code": "notice.compact_boundary",
+                                                       "text": "Conversation résumée : 6 107 jetons ramenés à 1 330",
+                                                       "params": {"pre":6107,"post":1330}
+                                                     }
+                                          },
+                                          {
+                                            "kind": "unsupported",
+                                            "sourceType": "server_tool_use",
+                                            "label": {
+                                                       "code": "block.unsupported",
+                                                       "text": "Contenu non pris en charge"
+                                                     }
+                                          }
+                                        ]
+                            }
+                          ],
+              "olderCursor": "bXNn",
+              "newerCursor": null,
+              "total": 86,
+              "headRev": 40140
+            }
+}

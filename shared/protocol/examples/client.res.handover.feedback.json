@@ -1,0 +1,35 @@
+{
+  "type": "response",
+  "id": "c-1051",
+  "ok": true,
+  "result": {
+              "reviewerAgent": "codex",
+              "target": {
+                          "sessionId": "ses_01JC8Z3KAT",
+                          "agent": "claude",
+                          "title": "Cache",
+                          "canTakeMessage": true
+                        },
+              "items": [
+                         {
+                           "id": "9f3a1c0b2d44",
+                           "text": "The cache never expires, so a stale price is served.",
+                           "origin": "reply",
+                           "file": null,
+                           "lines": null,
+                           "state": "open"
+                         },
+                         {
+                           "id": "41be07aa9c10",
+                           "text": "Use a TTL here.",
+                           "origin": "comment",
+                           "file": "src/cache.ts",
+                           "lines": [3,5],
+                           "state": "sent"
+                         }
+                       ],
+              "message": "# Feedback from Codex\n\n## Findings (1)\n\n```text\n1. The cache never expires, so a stale price is served.\n```\n",
+              "content": "rollout",
+              "partial": false
+            }
+}

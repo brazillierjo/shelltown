@@ -1,0 +1,10 @@
+{
+  "type": "request",
+  "id": "c-1050",
+  "method": "handover.prepare",
+  "params": {
+              "sessionId": "ses_01JC8Z3KAT",
+              "target": "codex",
+              "objective": "Review this change and list what is wrong before anyone edits."
+            }
+}

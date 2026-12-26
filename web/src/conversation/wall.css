@@ -1,0 +1,48 @@
+/* The terminals' wall (wall.ts): over the stage, beside the sidebar and under the top bar. A layer of the office (`--z-wall`,
+   tokens.css): what the top bar or the sidebar opens over it (a sheet, a window, the help, a dialog) comes in front (issue 151).
+   A bar on top (the count, the columns, close), then the panes in a grid; each pane is one line of header and the CLI's terminal,
+   framed like the panel's. One line of information per pane; the state is the legend's dot (`lg-dot`, ui.css: disc, ring, diamond). */
+.tw { position: fixed; inset: var(--top) 0 0 var(--side); z-index: var(--z-wall); display: flex; flex-direction: column; gap: var(--px); box-sizing: border-box; padding: 6px;
+  background: var(--bg); color: var(--text); font: 13px/1.4 var(--font); }
+.tw[hidden], .tw [hidden] { display: none !important; }
+/* The HUD it lies in lets the pointer through to the office (`.hud`, ui.css): the wall takes it, so that a click, a selection or the
+   wheel reach its terminals, never the office under it (issue 125). */
+.tw { pointer-events: auto; }
+.tw:focus { outline: none; }
+.tw-bar { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 4px 0 12px; background: var(--surface);
+  box-shadow: 0 var(--px) 0 0 var(--accent), var(--lift); }
+.tw-title { margin: 0; font-size: 14px; font-weight: 600; }
+.tw-count { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.tw-status { min-width: 0; overflow: hidden; color: var(--text-2); white-space: nowrap; text-overflow: ellipsis; }
+.tw-fill { flex: 1; }
+/* The pages, beside the count per page: ‹ 2 / 3 ›. */
+.tw-pager { display: flex; align-items: center; gap: 2px; margin-right: 8px; }
+.tw-page { width: 28px; height: 28px; }
+.tw-page:disabled { opacity: 0.35; cursor: default; }
+.tw-pageof { min-width: 44px; color: var(--text-2); font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; }
+.tw-seg { display: flex; gap: 2px; }
+.tw-per { display: flex; align-items: center; gap: 8px; }
+.tw-per[hidden] { display: none; }
+.tw-per-l { color: var(--text-2); white-space: nowrap; }
+.tw-col { min-width: 30px; height: 28px; padding: 0 8px; border: 0; background: var(--surface-2); color: var(--text-2); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+.tw-col[aria-checked='true'] { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+@media (hover: hover) and (pointer: fine) { .tw-col:not([aria-checked='true']):hover { background: var(--veil-2); color: var(--text); } }
+.tw-col:focus-visible, .tw-close:focus-visible, .tw-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tw-grid { flex: 1; min-height: 0; display: grid; gap: 6px; margin-top: 6px;
+  grid-template-columns: repeat(var(--tw-cols, 1), minmax(0, 1fr)); grid-template-rows: repeat(var(--tw-rows, 1), minmax(0, 1fr)); }
+.tw-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface); box-shadow: 0 0 0 1px var(--edge-dim); }
+/* The pane that has the keyboard: the brass edge of the panel. */
+.tw-pane:focus-within { box-shadow: 0 0 0 var(--px) var(--accent); }
+.tw-head { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 2px 0 10px; }
+/* Only its place: the diamond is 3 px wider than the disc and the ring, and takes no more room, so the name beside it stays still
+   when the state changes. */
+.tw-dot { flex: none; }
+.tw-dot.wait { margin: 0 -1px 0 -2px; }
+/* Which CLI works there: its mark and its name, before the conversation's. */
+.tw-cli { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--text-2); white-space: nowrap; }
+.tw-name { min-width: 0; overflow: hidden; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.tw-where { flex: 1; min-width: 0; overflow: hidden; color: var(--text-2); white-space: nowrap; text-overflow: ellipsis; }
+.tw-open { flex: none; width: 28px; height: 28px; }
+.tw-body { position: relative; flex: 1; min-height: 0; }
+.tw-empty { margin: auto; color: var(--text-2); }

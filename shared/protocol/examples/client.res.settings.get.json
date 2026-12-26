@@ -1,0 +1,25 @@
+{
+  "type": "response",
+  "id": "c-1061",
+  "ok": true,
+  "result": {
+              "engine": {
+                          "breakAfterMs": 90000,
+                          "doneHoldMs": 8000,
+                          "adapters.codex.enabled": true,
+                          "adapters.codex.approval": "on-request",
+                          "adapters.codex.sandbox": "workspace-write",
+                          "launchAtLogin": false
+                        },
+              "principal": {
+                             "locale": "fr",
+                             "sound.enabled": false,
+                             "sound.volume": 0.4,
+                             "motion.mode": "system",
+                             "render.maxFps": 60,
+                             "notify.notch": true,
+                             "notify.system": true
+                           },
+              "readOnly": ["launchAtLogin"]
+            }
+}

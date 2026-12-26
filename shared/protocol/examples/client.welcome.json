@@ -1,0 +1,35 @@
+{
+  "type": "welcome",
+  "protocol": {"major":1,"minor":0},
+  "engine": {"name":"shelltown-engine","version":"0.1.0","instanceId":"eng_01JC8Z"},
+  "connectionId": "con_01JC8ZHOST",
+  "principal": {"id":"prn_local","kind":"local","displayName":null},
+  "scopes": ["read","chat","manage","settings","media","terminal","local","demo","diag"],
+  "features": ["transcript.follow"],
+  "serverTime": 1794020000000,
+  "stream": {"id":"str_01JC8A","headSeq":40140,"oldestSeq":30000},
+  "sync": "snapshot",
+  "limits": {
+              "maxFrameBytes": 8388608,
+              "maxRequestBytes": 7340032,
+              "maxSendBytes": 1048576,
+              "maxMessageBytes": 262144,
+              "transcriptPageMax": 200,
+              "mediaChunkBytes": 524288,
+              "mediaMaxBytes": 67108864,
+              "requestsPerSecond": 200
+            },
+  "media": {
+             "urlTemplate": null,
+             "allowedMimes": [
+                               "image/png",
+                               "image/jpeg",
+                               "image/webp",
+                               "image/gif",
+                               "application/pdf",
+                               "text/plain"
+                             ]
+           },
+  "heartbeatMs": 15000,
+  "locale": "fr"
+}

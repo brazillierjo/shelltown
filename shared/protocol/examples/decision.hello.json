@@ -1,0 +1,6 @@
+{
+  "type": "decision.hello",
+  "protocol": {"major":1,"minor":0},
+  "helper": {"version":"0.1.0","build":"final","hardwareWitness":"granted"},
+  "locale": "fr"
+}

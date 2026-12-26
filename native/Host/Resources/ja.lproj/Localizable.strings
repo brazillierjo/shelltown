@@ -1,0 +1,92 @@
+/* Application menu */
+"menu.about" = "%@について";
+"menu.services" = "サービス";
+"menu.hide" = "%@を隠す";
+"menu.hideOthers" = "ほかを隠す";
+"menu.showAll" = "すべてを表示";
+"menu.quit" = "%@を終了";
+
+/* Edit */
+"menu.edit" = "編集";
+"menu.undo" = "取り消す";
+"menu.redo" = "やり直す";
+"menu.cut" = "カット";
+"menu.copy" = "コピー";
+"menu.paste" = "ペースト";
+"menu.selectAll" = "すべてを選択";
+
+/* View */
+"menu.view" = "表示";
+"menu.fullscreen" = "フルスクリーンにする";
+
+/* Window */
+"menu.window" = "ウインドウ";
+"menu.minimize" = "しまう";
+"menu.zoom" = "拡大/縮小";
+"menu.close" = "閉じる";
+"menu.showWindow" = "%@を表示";
+"menu.bringAll" = "すべてを手前に移動";
+
+/* Asked before opening a link */
+"link.title" = "このリンクをブラウザで開きますか？";
+"link.details" = "ホスト: %@\n\n完全なアドレス:\n%@";
+"link.idn" = "このドメイン名には国際文字が含まれています。別のドメインになりすましていないか確認してください。";
+"link.cancel" = "キャンセル";
+"link.open" = "開く";
+"browser.dialog.title" = "%@ のページからのメッセージ:";
+"browser.dialog.ok" = "OK";
+"browser.dialog.cancel" = "キャンセル";
+"browser.dialog.stop" = "このページのダイアログを表示しない";
+"browser.notice.download" = "このページがダウンロードを開始しました。Shelltown のブラウザはファイルをダウンロードしません。";
+"browser.notice.password" = "このページはパスワードを求めています。Shelltown のブラウザはパスワードを受け付けません。";
+"browser.notice.open" = "お使いのブラウザで開く";
+"browser.notice.close" = "閉じる";
+"browser.notice.dialogs" = "このページのダイアログは表示されていません。";
+"browser.notice.showDialogs" = "もう一度表示";
+
+"menu.settings" = "設定…";
+"settings.title" = "設定";
+
+/* Go menu */
+"menu.go" = "移動";
+"menu.go.search" = "検索…";
+"menu.go.new" = "新規セッション…";
+"menu.go.waiting" = "次の待機中のエージェント";
+"menu.go.legend" = "ヘルプ";
+"menu.go.dashboard" = "プロジェクトのダッシュボード";
+"menu.go.terminals" = "すべてのターミナル";
+"menu.go.sidebar" = "サイドバーを表示/非表示";
+
+/* Asked before quitting while work is running */
+"quit.title" = "%@ を終了して、実行中の作業を停止しますか？";
+"quit.intro" = "今終了すると、次が停止します：";
+"quit.sessions" = "作業中または待機中のセッション：%d";
+"quit.meetings" = "進行中の会議：%d";
+"quit.outro" = "ターミナルや Claude Desktop のセッションは動き続けます。停止したセッションは、そのウインドウから再開できます。";
+"quit.unknown.title" = "%@ は実行中の作業を確認できませんでした";
+"quit.unknown.body" = "終了すると、作業中のセッションが停止することがあります。ターミナルや Claude Desktop のセッションは動き続けます。";
+"quit.confirm" = "終了して停止する";
+"quit.confirmUnknown" = "このまま終了";
+"quit.cancel" = "キャンセル";
+"launch.stillQuitting.title" = "%@ はまだ終了処理中です";
+"launch.stillQuitting.body" = "前の %@ の終了処理がまだ終わっていません。少し待ってから、もう一度 %@ を開いてください。";
+"launch.stillQuitting.ok" = "OK";
+
+"quit.queuedMessages" = "送信待ちのメッセージ：%d";
+
+/* About panel and Help menu */
+"about.text" = "無料のオープンソースソフトウェアです。Anthropic および OpenAI からは独立しています。";
+"menu.help" = "ヘルプ";
+"menu.help.report" = "問題を報告…";
+"menu.help.repository" = "GitHub の %@";
+"menu.help.tour" = "デモのガイドツアーをもう一度見る";
+"menu.help.acknowledgements" = "謝辞";
+
+/* The Manhattan view's weather (Weather.swift, WeatherPolicy.swift) */
+"settings.weather.section" = "天気";
+"settings.weather.on" = "マンハッタンビューに天気を表示";
+"settings.weather.on.help" = "オフのときは何も送信しません。オンにすると、入力した都市名を探すために Apple に送り、約 11 km に丸めたその位置を、マンハッタンビューの表示中に最大 30 分ごとに MET Norway に送ります。それ以外は送りません。天気データは MET Norway（CC BY 4.0）によるものです。";
+"settings.weather.city" = "都市";
+"settings.weather.city.placeholder" = "都市名を入力";
+"settings.weather.place" = "場所";
+"settings.weather.notFound" = "見つかりません";

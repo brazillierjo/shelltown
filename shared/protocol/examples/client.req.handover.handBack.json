@@ -1,0 +1,11 @@
+{
+  "type": "request",
+  "id": "c-1052",
+  "method": "handover.handBack",
+  "params": {
+              "sessionId": "ses_01JC8ZCODX",
+              "clientMessageId": "hand-back-0001",
+              "itemIds": ["9f3a1c0b2d44"],
+              "text": "# Feedback from Codex\n\n## Findings (1)\n\n```text\n1. The cache never expires, so a stale price is served.\n```\n"
+            }
+}

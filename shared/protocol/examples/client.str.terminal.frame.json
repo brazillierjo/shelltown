@@ -1,0 +1,11 @@
+{
+  "type": "stream",
+  "stream": "terminal.frame",
+  "data": {
+            "subscriptionId": "sub_01JC95TERM",
+            "n": 12,
+            "kind": "screen",
+            "encoding": "base64",
+            "data": "G1szMm1UZXN0czogNDIgcGFzc2VkG1swbQ0K"
+          }
+}

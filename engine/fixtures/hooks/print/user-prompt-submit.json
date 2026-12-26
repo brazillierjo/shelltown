@@ -1,0 +1,9 @@
+{
+ "session_id": "a9a5b089-0613-433c-9a4d-334bc41b3a81",
+ "transcript_path": "/Users/example/.claude/projects/-Users-example-projets-demo/a9a5b089-0613-433c-9a4d-334bc41b3a81.jsonl",
+ "cwd": "/Users/example/projets/demo",
+ "prompt_id": "196e1b5f-0fba-4f9d-91e9-1c9f7fc6204c",
+ "permission_mode": "default",
+ "hook_event_name": "UserPromptSubmit",
+ "prompt": "SCENARIO:t1-parent Execute ces etapes : ls ; un sous-agent ; ./probe.sh slow ; cat missing-file.txt ; ./probe.sh none. Puis termine."
+}

@@ -1,0 +1,92 @@
+/* Application menu */
+"menu.about" = "%@에 관하여";
+"menu.services" = "서비스";
+"menu.hide" = "%@ 가리기";
+"menu.hideOthers" = "기타 가리기";
+"menu.showAll" = "모두 보기";
+"menu.quit" = "%@ 종료";
+
+/* Edit */
+"menu.edit" = "편집";
+"menu.undo" = "실행 취소";
+"menu.redo" = "실행 복귀";
+"menu.cut" = "오려두기";
+"menu.copy" = "복사하기";
+"menu.paste" = "붙여넣기";
+"menu.selectAll" = "전체 선택";
+
+/* View */
+"menu.view" = "보기";
+"menu.fullscreen" = "전체 화면 시작";
+
+/* Window */
+"menu.window" = "윈도우";
+"menu.minimize" = "최소화";
+"menu.zoom" = "확대/축소";
+"menu.close" = "닫기";
+"menu.showWindow" = "%@ 보기";
+"menu.bringAll" = "모두 앞으로 가져오기";
+
+/* Asked before opening a link */
+"link.title" = "이 링크를 브라우저에서 열까요?";
+"link.details" = "호스트: %@\n\n전체 주소:\n%@";
+"link.idn" = "이 도메인 이름에는 국제 문자가 포함되어 있어요. 다른 도메인을 사칭하는 것은 아닌지 확인하세요.";
+"link.cancel" = "취소";
+"link.open" = "열기";
+"browser.dialog.title" = "%@ 페이지의 메시지:";
+"browser.dialog.ok" = "확인";
+"browser.dialog.cancel" = "취소";
+"browser.dialog.stop" = "이 페이지의 대화상자 차단";
+"browser.notice.download" = "이 페이지가 다운로드를 시작했어요. Shelltown의 브라우저는 파일을 다운로드하지 않아요.";
+"browser.notice.password" = "이 페이지가 암호를 요청해요. Shelltown의 브라우저는 암호를 받지 않아요.";
+"browser.notice.open" = "내 브라우저에서 열기";
+"browser.notice.close" = "닫기";
+"browser.notice.dialogs" = "이 페이지의 대화상자는 표시되지 않아요.";
+"browser.notice.showDialogs" = "다시 보기";
+
+"menu.settings" = "설정…";
+"settings.title" = "설정";
+
+/* Go menu */
+"menu.go" = "이동";
+"menu.go.search" = "검색…";
+"menu.go.new" = "새 세션…";
+"menu.go.waiting" = "다음 대기 에이전트";
+"menu.go.legend" = "도움말";
+"menu.go.dashboard" = "프로젝트 대시보드";
+"menu.go.terminals" = "모든 터미널";
+"menu.go.sidebar" = "사이드바 보기/가리기";
+
+/* Asked before quitting while work is running */
+"quit.title" = "%@을(를) 종료하고 진행 중인 작업을 중단할까요?";
+"quit.intro" = "지금 종료하면 다음이 중단돼요:";
+"quit.sessions" = "작업 중이거나 대기 중인 세션: %d";
+"quit.meetings" = "진행 중인 회의: %d";
+"quit.outro" = "터미널이나 Claude Desktop의 세션은 계속 실행돼요. 중단된 세션은 그 창에서 다시 시작할 수 있어요.";
+"quit.unknown.title" = "%@에서 실행 중인 작업을 확인하지 못했어요";
+"quit.unknown.body" = "종료하면 작업 중인 세션이 중단될 수 있어요. 터미널이나 Claude Desktop의 세션은 계속 실행돼요.";
+"quit.confirm" = "종료하고 중단";
+"quit.confirmUnknown" = "그래도 종료";
+"quit.cancel" = "취소";
+"launch.stillQuitting.title" = "%@이(가) 아직 종료 중이에요";
+"launch.stillQuitting.body" = "이전 %@이(가) 아직 완전히 종료되지 않았어요. 잠시 후 %@을(를) 다시 여세요.";
+"launch.stillQuitting.ok" = "확인";
+
+"quit.queuedMessages" = "전달 대기 중인 메시지: %d";
+
+/* About panel and Help menu */
+"about.text" = "무료 오픈 소스예요. Anthropic, OpenAI와는 독립적이에요.";
+"menu.help" = "도움말";
+"menu.help.report" = "문제 신고…";
+"menu.help.repository" = "GitHub의 %@";
+"menu.help.tour" = "데모 가이드 투어 다시 보기";
+"menu.help.acknowledgements" = "감사의 말";
+
+/* The Manhattan view's weather (Weather.swift, WeatherPolicy.swift) */
+"settings.weather.section" = "날씨";
+"settings.weather.on" = "맨해튼 보기에 날씨 표시";
+"settings.weather.on.help" = "끄면 아무것도 보내지 않아요. 켜면 입력한 도시 이름을 찾기 위해 Apple에 보내고, 약 11km로 반올림한 위치를 맨해튼 보기가 표시되는 동안 최대 30분마다 MET Norway에 보내요. 그 밖에는 아무것도 보내지 않아요. 날씨 데이터 출처: MET Norway(CC BY 4.0).";
+"settings.weather.city" = "도시";
+"settings.weather.city.placeholder" = "도시 이름 입력";
+"settings.weather.place" = "장소";
+"settings.weather.notFound" = "찾을 수 없음";

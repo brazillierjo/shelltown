@@ -1,0 +1,18 @@
+[package]
+name = "shelltown-store"
+description = "Shelltown local database: SQLite with 0600 permissions, sessions, messages, full-text search, journal."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+shelltown-core = { path = "../shelltown-core" }
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+libc.workspace = true
+
+[lints]
+workspace = true

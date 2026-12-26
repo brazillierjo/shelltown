@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1086",
+  "method": "session.discardSend",
+  "params": {"sessionId":"ses_01JC8Z3KAT","messageId":"msg_01JC93H003"}
+}

@@ -1,0 +1,6 @@
+{
+  "type": "response",
+  "id": "c-1095",
+  "ok": false,
+  "error": {"code":"rate_limited","message":"Trop de requêtes","retryable":true,"retryAfterMs":1500}
+}

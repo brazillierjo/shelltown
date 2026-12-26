@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1019",
+  "method": "pullRequest.open",
+  "params": {"sessionId":"ses_01JC8Z3KAT","owner":"acme","repo":"widgets","number":128}
+}

@@ -1,0 +1,6 @@
+{
+  "type": "response",
+  "id": "c-1004",
+  "ok": true,
+  "result": {"messageId":"msg_01JC93H004","delivery":"queued","warnings":[]}
+}

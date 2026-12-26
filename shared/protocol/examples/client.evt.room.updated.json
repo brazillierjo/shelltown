@@ -1,0 +1,23 @@
+{
+  "type": "event",
+  "seq": 40147,
+  "at": 1794020000070,
+  "event": "room.updated",
+  "actor": {"kind":"principal","principalId":"prn_local","connectionId":"con_01JC8ZHOST"},
+  "data": {
+            "room": {
+                      "id": "rom_atlas",
+                      "projectId": "prj_7f3a91c2",
+                      "kind": "project",
+                      "name": "atlas",
+                      "nameIsCustom": false,
+                      "theme": "loft",
+                      "themeIsCustom": false,
+                      "row": 0,
+                      "order": 1,
+                      "seats": 12,
+                      "activeSessions": 9,
+                      "createdAt": 1793156000000
+                    }
+          }
+}

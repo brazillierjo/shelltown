@@ -1,0 +1,18 @@
+{
+  "type": "response",
+  "id": "c-1062",
+  "ok": true,
+  "result": {
+              "applied": {"sound.enabled":true,"motion.mode":"reduced"},
+              "rejected": [
+                            {
+                              "key": "launchAtLogin",
+                              "reason": {
+                                          "code": "settings.wrong_scope",
+                                          "text": "Réglage du moteur : passer par `scope: engine`"
+                                        }
+                            }
+                          ],
+              "gestures": []
+            }
+}

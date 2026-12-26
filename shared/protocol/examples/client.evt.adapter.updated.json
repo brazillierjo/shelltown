@@ -1,0 +1,16 @@
+{
+  "type": "event",
+  "seq": 40162,
+  "at": 1794020000220,
+  "event": "adapter.updated",
+  "data": {
+            "adapter": {
+                         "id": "discussion",
+                         "state": "active",
+                         "experimental": false,
+                         "testedForReal": false,
+                         "reason": {"code":"adapter.connectors_untested","text":"Connecteurs non testés"},
+                         "version": null
+                       }
+          }
+}

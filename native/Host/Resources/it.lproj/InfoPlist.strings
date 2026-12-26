@@ -1,0 +1,7 @@
+
+"NSAppleEventsUsageDescription" = "Questa app porta in primo piano la finestra del terminale di un agente quando lo chiedi.";
+"NSDocumentsFolderUsageDescription" = "Questa app legge le cartelle .git dei tuoi progetti per raggruppare gli agenti per progetto.";
+"NSDesktopFolderUsageDescription" = "Questa app legge le cartelle .git dei tuoi progetti per raggruppare gli agenti per progetto.";
+"NSDownloadsFolderUsageDescription" = "Questa app legge le cartelle .git dei tuoi progetti per raggruppare gli agenti per progetto.";
+"NSMicrophoneUsageDescription" = "Questa app ti ascolta quando detti a un agente e permette alla CLI di un agente, nel suo terminale, di usare il microfono quando le detti.";
+"NSSpeechRecognitionUsageDescription" = "Questa app trasforma in testo ciò che detti a un agente, su questo Mac.";

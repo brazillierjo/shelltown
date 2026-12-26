@@ -1,0 +1,16 @@
+{
+  "type": "event",
+  "seq": 40163,
+  "at": 1794020000230,
+  "event": "protection.updated",
+  "data": {
+            "protection": {
+                            "state": "tampered",
+                            "reason": {
+                                        "code": "protection.tampered",
+                                        "text": "Protection inactive : l'entrée du hook a changé dans les réglages"
+                                      },
+                            "checkedAt": 1794020000000
+                          }
+          }
+}

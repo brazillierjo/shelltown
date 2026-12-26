@@ -1,0 +1,6 @@
+"NSAppleEventsUsageDescription" = "This app brings an agent's terminal window to the front when you ask it to.";
+"NSDocumentsFolderUsageDescription" = "This app reads the .git folders of your projects to group agents by project.";
+"NSDesktopFolderUsageDescription" = "This app reads the .git folders of your projects to group agents by project.";
+"NSDownloadsFolderUsageDescription" = "This app reads the .git folders of your projects to group agents by project.";
+"NSMicrophoneUsageDescription" = "This app listens when you dictate to an agent, and lets an agent's CLI in its terminal use the microphone when you dictate to it there.";
+"NSSpeechRecognitionUsageDescription" = "This app turns what you dictate to an agent into text, on this Mac.";

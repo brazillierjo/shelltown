@@ -1,0 +1,27 @@
+{
+  "type": "response",
+  "id": "c-1058",
+  "ok": true,
+  "result": {
+              "status": "needs_gesture",
+              "gesture": {
+                           "id": "ges_01JC91REPO",
+                           "kind": "repo_trust",
+                           "state": "pending",
+                           "label": {
+                                      "code": "gesture.repo_trust",
+                                      "text": "Revoir la configuration du dépôt sur la surface native"
+                                    },
+                           "sessionId": null,
+                           "projectId": "prj_b20e44d1",
+                           "requestedBy": {
+                                            "kind": "principal",
+                                            "principalId": "prn_local",
+                                            "connectionId": "con_01JC8ZHOST"
+                                          },
+                           "createdAt": 1794020000000,
+                           "expiresAt": 1794020300000,
+                           "resolvedAt": null
+                         }
+            }
+}

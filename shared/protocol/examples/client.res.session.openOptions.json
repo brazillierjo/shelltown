@@ -1,0 +1,11 @@
+{
+  "type": "response",
+  "id": "c-1027",
+  "ok": true,
+  "result": {
+              "options": [
+                           {"target":"terminal","way":"resume","stopFirst":false},
+                           {"target":"desktop","way":"resume","stopFirst":false}
+                         ]
+            }
+}

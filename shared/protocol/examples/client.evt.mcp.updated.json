@@ -1,0 +1,31 @@
+{
+  "type": "event",
+  "seq": 40169,
+  "at": 1794020000290,
+  "event": "mcp.updated",
+  "data": {
+            "status": {
+                        "claude": {
+                                    "enabled": true,
+                                    "found": true,
+                                    "connected": "yes",
+                                    "reading": false,
+                                    "allowed": true,
+                                    "running": false,
+                                    "last": {"action":"connect","ok":true,"reason":null,"at":1794020000000},
+                                    "setup": true
+                                  },
+                        "codex": {
+                                   "enabled": true,
+                                   "found": true,
+                                   "connected": "no",
+                                   "reading": false,
+                                   "allowed": false,
+                                   "running": false,
+                                   "last": null,
+                                   "setup": true
+                                 }
+                      },
+            "result": {"agent":"claude","action":"connect","ok":true,"reason":null}
+          }
+}

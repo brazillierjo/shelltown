@@ -1,0 +1,29 @@
+/* The tools' panel (ui/side-panel.ts): the mirror of the conversation's, beside the sidebar and over the office. Its edge is
+   three interface pixels (a lit inner line, brass, a dark outline), its header a raised plate and its buttons pixel tiles; the text
+   stays the interface's. What it lists scrolls without a scroll bar: a fade at an edge says there is more. Tokens only. */
+.sp-layer { position: fixed; top: var(--top); bottom: 0; left: var(--side); width: var(--dock-left); z-index: var(--z-window); pointer-events: none; }
+.sp-layer[hidden] { display: none; }
+.sp { position: absolute; inset: 0; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; pointer-events: auto;
+  background: var(--surface); color: var(--text); font: 13px/1.45 var(--font);
+  box-shadow: inset calc(-1 * var(--px)) 0 0 0 var(--line), var(--px) 0 0 0 var(--frame), calc(2 * var(--px)) 0 0 0 var(--bg); }
+.sp:focus { outline: none; }
+.sp-head { display: flex; align-items: center; gap: 10px; flex: none; min-height: 52px; box-sizing: border-box; padding: 8px 10px 8px 16px; background: var(--surface-2);
+  box-shadow: inset 0 var(--px) 0 var(--veil-2), inset 0 calc(-1 * var(--px)) 0 var(--shade-3); }
+.sp-icon { display: grid; place-items: center; flex: none; color: var(--accent); }
+.sp-icon .gl { width: 18px; height: 18px; }
+.sp-title { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-hi); font: 700 15px/1.2 var(--font); }
+.sp-actions { display: flex; gap: 6px; }
+.sp-actions:empty { display: none; }
+/* Its buttons are the conversation panel's pixel tiles (`.cw-ibtn`, conversation.css). */
+.sp-head .cw-ibtn { flex: none; }
+.sp-head .cw-ibtn .gl { width: 18px; height: 18px; }
+/* What stays in view: a project, a search, a filter. */
+.sp-top { display: grid; gap: 8px; flex: none; padding: 12px 16px 4px; }
+.sp-top[hidden] { display: none; }
+.sp-top > * { margin: 0; }
+/* The list: no scroll bar; the edges fade while there is more beyond them. */
+.sp-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 8px 16px 20px; }
+.sp-scroll::-webkit-scrollbar { display: none; }
+.sp-scroll.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent); }
+.sp-scroll.less { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24px); mask-image: linear-gradient(to bottom, transparent, #000 24px); }
+.sp-scroll.less.more { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 36px), transparent); }

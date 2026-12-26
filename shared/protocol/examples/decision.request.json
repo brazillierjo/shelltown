@@ -1,0 +1,67 @@
+{
+  "type": "decision.request",
+  "request": {
+               "id": "prm_5f0c9a7e2b1d48c6a3e7d90b1c2f6a48",
+               "session": {
+                            "id": "ses_01JC8Z9LOC",
+                            "title": "Corrige le fil de connexion",
+                            "source": "claude-local",
+                            "projectName": "atlas",
+                            "branch": "main",
+                            "appearanceSeed": 1049782211
+                          },
+               "channel": "hook",
+               "agent": {"subagentId":null,"subagentType":null},
+               "tool": {"name":"Bash","displayName":null,"mcpServer":null,"mcpTool":null},
+               "cwd": "/Users/example/projets/atlas",
+               "permissionMode": "manual",
+               "toolUseId": null,
+               "promptId": "8d627b53-3562-41b0-94d5-b41eafa76f9f",
+               "decisionReason": null,
+               "fields": [
+                           {
+                             "path": "command",
+                             "type": "string",
+                             "value": "npm run build && rm -rf dist/\\u{202E}gpj.exe",
+                             "flagged": {"code":"flag.bidi","text":"Contient un caractère de mise en forme"}
+                           },
+                           {
+                             "path": "description",
+                             "type": "string",
+                             "value": "Reconstruit le projet",
+                             "flagged": {"code":"field.agent_claim","text":"Dit par l'agent"}
+                           },
+                           {
+                             "path": "dangerouslyDisableSandbox",
+                             "type": "boolean",
+                             "value": "true",
+                             "flagged": {
+                                          "code": "flag.sandbox_off",
+                                          "text": "Demande de sortir du bac à sable"
+                                        }
+                           },
+                           {"path":"timeout","type":"number","value":"120000","flagged":null}
+                         ],
+               "analysis": {
+                             "class": "risky",
+                             "action": "detail_view",
+                             "reasons": [
+                                          {
+                                            "code": "risk.script_runner",
+                                            "text": "Lance un script du projet (`npm run`)"
+                                          },
+                                          {"code":"risk.chain","text":"Enchaîne plusieurs commandes"},
+                                          {"code":"risk.sandbox_off","text":"Sort du bac à sable"}
+                                        ]
+                           },
+               "originVerified": true,
+               "agentCanSynthesizeInput": null,
+               "requestedAt": 1794019988000,
+               "expiresAt": 1794020108000,
+               "armDelayMs": 800,
+               "fingerprint": {
+                                "algo": "sha256-jcs-v1",
+                                "value": "5bd78b81d7556546aabec05c6607ac994ab7391de9e59c27a50d8d5231d918af"
+                              }
+             }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1038",
+  "method": "capabilities.get",
+  "params": {"projectId":"prj_7f3a91c2","sessionId":"ses_01JC8Z3KAT"}
+}

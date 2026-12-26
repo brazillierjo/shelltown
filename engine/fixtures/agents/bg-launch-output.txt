@@ -1,0 +1,5 @@
+backgrounded · 0606b045 · probe-bg
+  claude agents             list sessions
+  claude attach 0606b045    open in this terminal
+  claude logs 0606b045      show recent output
+  claude stop 0606b045      stop this session

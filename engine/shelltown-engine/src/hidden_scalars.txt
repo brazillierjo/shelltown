@@ -1,0 +1,35 @@
+# Every Unicode scalar the native notch helper refuses to show (DisplayModel.isHidden): control, format, line and paragraph
+# separators, private use, the no-break space and every white space but the space; the line feed is allowed. The engine makes
+# all of them visible before a text reaches the helper (strict.rs, `needs_escape`), otherwise the helper refuses the request
+# and the permission silently falls back to the terminal. One inclusive range of hexadecimal code points per line.
+# tests/host/run-unit.sh checks the helper's own rule against this list, scalar by scalar; regenerate it from that rule when
+# macOS moves to a Unicode version that adds a format character.
+0000-0009
+000B-001F
+007F-00A0
+00AD-00AD
+0600-0605
+061C-061C
+06DD-06DD
+070F-070F
+0890-0891
+08E2-08E2
+1680-1680
+180E-180E
+2000-200F
+2028-202F
+205F-2064
+2066-206F
+3000-3000
+E000-F8FF
+FEFF-FEFF
+FFF9-FFFB
+110BD-110BD
+110CD-110CD
+13430-1343F
+1BCA0-1BCA3
+1D173-1D17A
+E0001-E0001
+E0020-E007F
+F0000-FFFFD
+100000-10FFFD

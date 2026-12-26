@@ -1,0 +1,7 @@
+{
+  "type": "goodbye",
+  "code": "protocol_unsupported",
+  "message": {"code":"goodbye.protocol","text":"Version du protocole non prise en charge"},
+  "retryAfterMs": null,
+  "supported": [{"major":1,"minor":0}]
+}

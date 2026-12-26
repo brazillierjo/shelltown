@@ -1,0 +1,28 @@
+{
+ "session_id": "d7d82ab3-8df7-4f15-a2e7-1deffcd92ac1",
+ "transcript_path": "/Users/example/.claude/projects/-Users-example-projets-demo/d7d82ab3-8df7-4f15-a2e7-1deffcd92ac1.jsonl",
+ "cwd": "/Users/example/projets/demo",
+ "prompt_id": "0c451e6b-0dee-458d-a2f8-fef611856c72",
+ "permission_mode": "default",
+ "hook_event_name": "PermissionRequest",
+ "tool_name": "AskUserQuestion",
+ "tool_input": {
+  "questions": [
+   {
+    "question": "Quelle couleur ?",
+    "header": "Couleur",
+    "options": [
+     {
+      "label": "Rouge",
+      "description": "Le rouge"
+     },
+     {
+      "label": "Bleu",
+      "description": "Le bleu"
+     }
+    ],
+    "multiSelect": false
+   }
+  ]
+ }
+}

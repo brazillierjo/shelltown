@@ -1,0 +1,24 @@
+{
+ "pid": 41466,
+ "sessionId": "06e96aee-9c02-4528-8ad5-f8fea6e1f6ff",
+ "cwd": "/Users/example/projets/demo",
+ "startedAt": 1794013953449,
+ "procStart": "Sat Nov  7 01:12:32 2026",
+ "version": "2.1.292",
+ "peerProtocol": 1,
+ "peerFeatures": [
+  "notify_idle",
+  "reply_across_default_dirs",
+  "artifact_yield"
+ ],
+ "kind": "interactive",
+ "entrypoint": "cli",
+ "pidDomain": "darwin",
+ "messagingSocketPath": "/tmp/cc-socks/41466.sock",
+ "name": "proj-07",
+ "nameSource": "derived",
+ "nameSince": 1794013953449,
+ "status": "idle",
+ "updatedAt": 1794013967720,
+ "statusUpdatedAt": 1794013967720
+}

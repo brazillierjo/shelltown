@@ -1,0 +1,6 @@
+"NSAppleEventsUsageDescription" = "ご指定のとき、エージェントのターミナルウインドウを最前面に表示するために使用します。";
+"NSDocumentsFolderUsageDescription" = "エージェントをプロジェクトごとにまとめるため、プロジェクトの.gitフォルダを読み取ります。";
+"NSDesktopFolderUsageDescription" = "エージェントをプロジェクトごとにまとめるため、プロジェクトの.gitフォルダを読み取ります。";
+"NSDownloadsFolderUsageDescription" = "エージェントをプロジェクトごとにまとめるため、プロジェクトの.gitフォルダを読み取ります。";
+"NSMicrophoneUsageDescription" = "このアプリは、エージェントへの音声入力を聞き取ります。また、エージェントの CLI がターミナルでマイクを使えるようにします。";
+"NSSpeechRecognitionUsageDescription" = "このアプリは、エージェントに口述した内容をこの Mac 上でテキストに変換します。";

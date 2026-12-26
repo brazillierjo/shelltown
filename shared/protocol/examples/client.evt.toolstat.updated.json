@@ -1,0 +1,26 @@
+{
+  "type": "event",
+  "seq": 40152,
+  "at": 1794020000120,
+  "event": "toolstat.updated",
+  "data": {
+            "tool": {
+                      "id": "tol_srv_tickets",
+                      "kind": "mcp_server",
+                      "name": "tickets",
+                      "label": "tickets",
+                      "icon": "mcp",
+                      "mcpServer": "tickets",
+                      "count": 12,
+                      "activeCount": 0,
+                      "failureCount": 3,
+                      "deniedCount": 0,
+                      "lastUsedAt": 1794019500000,
+                      "since": 1794005600000,
+                      "outage": {
+                                  "since": 1794019880000,
+                                  "reason": {"code":"tool.mcp.failed","text":"Connexion en panne"}
+                                }
+                    }
+          }
+}

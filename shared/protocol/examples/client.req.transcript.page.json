@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1011",
+  "method": "transcript.page",
+  "params": {"sessionId":"ses_01JC8Z3KAT","limit":2}
+}

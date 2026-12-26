@@ -1,0 +1,9 @@
+{
+ "session_id": "a9c28ea6-0082-49b5-b45b-389bf552deab",
+ "transcript_path": "/Users/example/.claude/projects/-Users-example-projets-demo/a9c28ea6-0082-49b5-b45b-389bf552deab.jsonl",
+ "cwd": "/Users/example/projets/demo",
+ "prompt_id": "f25e5f1a-0291-4418-a764-41c90fd044ec",
+ "hook_event_name": "Notification",
+ "message": "Claude is waiting for your input",
+ "notification_type": "idle_prompt"
+}

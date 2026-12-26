@@ -1,0 +1,13 @@
+{
+  "type": "response",
+  "id": "c-1015",
+  "ok": true,
+  "result": {
+              "subscriptionId": "sub_01JC95TERM",
+              "level": "live_screen",
+              "readOnly": false,
+              "notice": null,
+              "grid": {"cols":120,"rows":36},
+              "lastFrame": 0
+            }
+}

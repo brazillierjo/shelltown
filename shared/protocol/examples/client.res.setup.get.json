@@ -1,0 +1,27 @@
+{
+  "type": "response",
+  "id": "c-1070",
+  "ok": true,
+  "result": {
+              "setup": {
+                         "claude": {
+                                     "found": true,
+                                     "version": "2.1.292 (Claude Code)",
+                                     "source": "auto",
+                                     "place": "home"
+                                   },
+                         "codex": {
+                                    "found": true,
+                                    "version": "codex-cli 0.167.0",
+                                    "source": "auto",
+                                    "place": "homebrew"
+                                  },
+                         "extraPath": [],
+                         "suggested": [{"id":"dir_3fa91c27b0d4","label":"fnm","node":true}],
+                         "env": [{"name":"MY_FLAG"}],
+                         "terminals": [{"id":"terminal","installed":true},{"id":"iterm","installed":false}],
+                         "editors": [{"id":"vscode","installed":true},{"id":"zed","installed":false}],
+                         "refusal": null
+                       }
+            }
+}

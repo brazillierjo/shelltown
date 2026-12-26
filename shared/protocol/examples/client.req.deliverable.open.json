@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1022",
+  "method": "deliverable.open",
+  "params": {"sessionId":"ses_01JC8Z3KAT","deliverableId":"dlv_3f9a1c0e22b7d4a8","action":"reveal"}
+}

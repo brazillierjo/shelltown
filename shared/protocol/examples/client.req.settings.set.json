@@ -1,0 +1,9 @@
+{
+  "type": "request",
+  "id": "c-1062",
+  "method": "settings.set",
+  "params": {
+              "scope": "principal",
+              "values": {"sound.enabled":true,"motion.mode":"reduced","launchAtLogin":true}
+            }
+}

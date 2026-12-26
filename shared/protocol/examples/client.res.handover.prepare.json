@@ -1,0 +1,26 @@
+{
+  "type": "response",
+  "id": "c-1050",
+  "ok": true,
+  "result": {
+              "note": "# Handover from Claude Code\n\n## Next step\n\nReview this change and list what is wrong before anyone edits.\n\n## Files changed (2)\n\n- `src/cache.ts` modify +14 -3\n- `src/cache.test.ts` create +40 -0\n",
+              "sourceAgent": "claude",
+              "sourceRunning": false,
+              "sourceCanStop": true,
+              "startsInProjectFolder": false,
+              "files": 2,
+              "checks": 1,
+              "partial": false,
+              "sections": [
+                            {"id":"files","available":true,"selected":true},
+                            {"id":"checks","available":true,"selected":true},
+                            {"id":"request","available":true,"selected":true},
+                            {"id":"reply","available":true,"selected":false},
+                            {"id":"open","available":false,"selected":false},
+                            {"id":"notes","available":false,"selected":false}
+                          ],
+              "content": "conversation",
+              "worktreeAvailable": true,
+              "worktreeNeedsApproval": false
+            }
+}

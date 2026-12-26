@@ -1,0 +1,18 @@
+pid:     29350
+version: 2.1.292
+uptime:  3s
+origin:  transient — started on-demand by `claude --bg` (pid 29345) in /Users/example/projets/demo
+config:  /Users/example/.claude/daemon.json
+log:     /Users/example/.claude/daemon.log
+
+bg sessions:
+  sock dir:     /tmp/cc-daemon-501/8b67de73
+  control.sock: reachable
+  bg workers:   1 running (control.sock), 1 in roster.json
+  roster.json:  updated 3s ago
+  daemon.log:   556B at /Users/example/.claude/daemon.log
+
+holding this daemon open:
+  1 bg worker running (daemon waits for them to settle)
+
+to let it idle-exit: wait for (or cancel) bg workers and close any `claude agents`

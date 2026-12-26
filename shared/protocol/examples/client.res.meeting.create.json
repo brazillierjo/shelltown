@@ -1,0 +1,47 @@
+{
+  "type": "response",
+  "id": "c-1031",
+  "ok": true,
+  "result": {
+              "meeting": {
+                           "id": "mtg_01JC95MEET",
+                           "subject": "Faut-il découper le module de synchronisation ?",
+                           "projectId": "prj_a41f90c2",
+                           "roomId": "rom_reunion",
+                           "participants": [
+                                             {"sessionId":"ses_01JC8Z3KAT","name":"Architecte"},
+                                             {"sessionId":"ses_01JC8Z9LOC","name":"Relecteur"}
+                                           ],
+                           "state": "running",
+                           "reason": null,
+                           "turnsUsed": 3,
+                           "maxTurns": 12,
+                           "speaker": "ses_01JC8Z3KAT",
+                           "addressee": "ses_01JC8Z9LOC",
+                           "summarizing": false,
+                           "exchanges": [
+                                          {
+                                            "from": "ses_01JC8Z3KAT",
+                                            "to": "ses_01JC8Z9LOC",
+                                            "excerpt": "Je propose de séparer la file d’envoi du reste, pour la tester seule.",
+                                            "at": 1794019910000
+                                          },
+                                          {
+                                            "from": "ses_01JC8Z9LOC",
+                                            "to": "ses_01JC8Z3KAT",
+                                            "excerpt": "D’accord sur le principe, mais gardons une seule interface publique.",
+                                            "at": 1794019955000
+                                          },
+                                          {
+                                            "from": "ses_01JC8Z3KAT",
+                                            "to": "ses_01JC8Z9LOC",
+                                            "excerpt": "Une interface publique, deux modules internes : c’est noté.",
+                                            "at": 1794019995000
+                                          }
+                                        ],
+                           "summary": null,
+                           "createdAt": 1794019880000,
+                           "endedAt": null
+                         }
+            }
+}

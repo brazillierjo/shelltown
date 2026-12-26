@@ -1,0 +1,11 @@
+{
+  "type": "request",
+  "id": "c-1004",
+  "method": "session.send",
+  "params": {
+              "sessionId": "ses_01JC8Z3KAT",
+              "clientMessageId": "cm-01JC94B8R3",
+              "text": "Ajoute aussi un test pour le cas vide.",
+              "attachments": ["med_01JC92PUT0"]
+            }
+}

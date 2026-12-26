@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1012",
+  "method": "transcript.subscribe",
+  "params": {"sessionId":"ses_01JC8Z3KAT","sinceRev":40119}
+}

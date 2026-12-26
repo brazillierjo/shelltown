@@ -1,0 +1,17 @@
+{
+  "type": "stream",
+  "stream": "journal.entry",
+  "data": {
+            "sessionId": "ses_01JC8Z3KAT",
+            "entry": {
+                       "id": 2,
+                       "at": 1794020000000,
+                       "kind": "tool",
+                       "title": "Bash",
+                       "status": "done",
+                       "input": "npm test",
+                       "output": "Tests: 42 passed",
+                       "durationMs": 4120
+                     }
+          }
+}

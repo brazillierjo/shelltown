@@ -1,0 +1,92 @@
+/* Menu de l'application */
+"menu.about" = "À propos de %@";
+"menu.services" = "Services";
+"menu.hide" = "Masquer %@";
+"menu.hideOthers" = "Masquer les autres";
+"menu.showAll" = "Tout afficher";
+"menu.quit" = "Quitter %@";
+
+/* Édition */
+"menu.edit" = "Édition";
+"menu.undo" = "Annuler";
+"menu.redo" = "Rétablir";
+"menu.cut" = "Couper";
+"menu.copy" = "Copier";
+"menu.paste" = "Coller";
+"menu.selectAll" = "Tout sélectionner";
+
+/* Présentation */
+"menu.view" = "Présentation";
+"menu.fullscreen" = "Passer en plein écran";
+
+/* Fenêtre */
+"menu.window" = "Fenêtre";
+"menu.minimize" = "Placer dans le Dock";
+"menu.zoom" = "Réduire/agrandir";
+"menu.close" = "Fermer";
+"menu.showWindow" = "Afficher %@";
+"menu.bringAll" = "Tout ramener au premier plan";
+
+/* Demande avant d'ouvrir un lien */
+"link.title" = "Ouvrir ce lien dans votre navigateur ?";
+"link.details" = "Hôte : %@\n\nAdresse complète :\n%@";
+"link.idn" = "Ce nom de domaine contient des caractères internationaux : vérifiez qu'il ne se fait pas passer pour un autre.";
+"link.cancel" = "Annuler";
+"link.open" = "Ouvrir";
+"browser.dialog.title" = "La page %@ indique :";
+"browser.dialog.ok" = "OK";
+"browser.dialog.cancel" = "Annuler";
+"browser.dialog.stop" = "Bloquer les dialogues de cette page";
+"browser.notice.download" = "Cette page a lancé un téléchargement. Le navigateur de Shelltown ne télécharge pas de fichiers.";
+"browser.notice.password" = "Cette page demande un mot de passe. Le navigateur de Shelltown n’accepte pas de mot de passe.";
+"browser.notice.open" = "Ouvrir dans votre navigateur";
+"browser.notice.close" = "Fermer";
+"browser.notice.dialogs" = "Les dialogues de cette page ne sont pas affichés.";
+"browser.notice.showDialogs" = "Les afficher à nouveau";
+
+"menu.settings" = "Réglages…";
+"settings.title" = "Réglages";
+
+/* Menu Aller */
+"menu.go" = "Aller";
+"menu.go.search" = "Rechercher…";
+"menu.go.new" = "Nouvelle session…";
+"menu.go.waiting" = "Prochain agent en attente";
+"menu.go.legend" = "Aide";
+"menu.go.dashboard" = "Tableau de bord des projets";
+"menu.go.terminals" = "Tous les terminaux";
+"menu.go.sidebar" = "Afficher ou masquer la barre latérale";
+
+/* Asked before quitting while work is running */
+"quit.title" = "Quitter %@ et arrêter le travail en cours ?";
+"quit.intro" = "Quitter maintenant arrête :";
+"quit.sessions" = "Sessions au travail ou en attente : %d";
+"quit.meetings" = "Réunions en cours : %d";
+"quit.outro" = "Les sessions d'un terminal ou de Claude Desktop continuent. Une session arrêtée se reprend depuis sa fenêtre.";
+"quit.unknown.title" = "%@ n’a pas pu vérifier ce qui tourne";
+"quit.unknown.body" = "Quitter peut arrêter des sessions au travail. Celles d'un terminal ou de Claude Desktop continuent.";
+"quit.confirm" = "Quitter et les arrêter";
+"quit.confirmUnknown" = "Quitter quand même";
+"quit.cancel" = "Annuler";
+"launch.stillQuitting.title" = "%@ est encore en train de quitter";
+"launch.stillQuitting.body" = "Le %@ précédent n’a pas fini de quitter. Patientez un instant, puis rouvrez %@.";
+"launch.stillQuitting.ok" = "OK";
+
+"quit.queuedMessages" = "Messages en attente de livraison : %d";
+
+/* About panel and Help menu */
+"about.text" = "Gratuit et open source. Indépendant d’Anthropic et d’OpenAI.";
+"menu.help" = "Aide";
+"menu.help.report" = "Signaler un problème…";
+"menu.help.repository" = "%@ sur GitHub";
+"menu.help.tour" = "Revoir la visite guidée de la démo";
+"menu.help.acknowledgements" = "Remerciements";
+
+/* The Manhattan view's weather (Weather.swift, WeatherPolicy.swift) */
+"settings.weather.section" = "Météo";
+"settings.weather.on" = "Météo sur la vue Manhattan";
+"settings.weather.on.help" = "Désactivée, rien n’est envoyé. Activée, la ville que vous saisissez part chez Apple pour la trouver, et sa position, arrondie à 11 km environ, part chez MET Norway au plus toutes les 30 minutes pendant que la vue Manhattan s’affiche. Rien d’autre. Données météo de MET Norway (CC BY 4.0).";
+"settings.weather.city" = "Ville";
+"settings.weather.city.placeholder" = "Saisissez une ville";
+"settings.weather.place" = "Lieu";
+"settings.weather.notFound" = "Introuvable";

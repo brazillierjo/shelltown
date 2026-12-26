@@ -1,0 +1,97 @@
+{
+  "type": "response",
+  "id": "c-1007",
+  "ok": true,
+  "result": {
+              "session": {
+                           "id": "ses_01JC8ZCHAT",
+                           "source": "discussion",
+                           "provider": {
+                                         "kind": "claude",
+                                         "sessionId": "e88afb77-e6a7-4add-8ed0-dc38208d04f7",
+                                         "version": "2.1.292",
+                                         "entry": "sdk",
+                                         "app": null
+                                       },
+                           "projectId": null,
+                           "roomId": "rom_hotdesks",
+                           "seat": 1,
+                           "title": "Vacances à Porto",
+                           "appearanceSeed": 44119023,
+                           "persona": null,
+                           "state": "stopped",
+                           "stateSince": 1794020000000,
+                           "stateSource": "hook",
+                           "stateReason": null,
+                           "processAlive": false,
+                           "lastSignalAt": 1794019610000,
+                           "currentTool": null,
+                           "activity": null,
+                           "waiting": null,
+                           "capabilities": {
+                                             "canRead": {"allowed":true,"modes":["live"],"reason":null},
+                                             "canReply": {"allowed":true,"modes":["direct"],"reason":null},
+                                             "canApprove": {
+                                                             "allowed": true,
+                                                             "modes": ["native_surface"],
+                                                             "reason": null
+                                                           },
+                                             "canStop": {
+                                                          "allowed": true,
+                                                          "modes": ["interrupt","terminate"],
+                                                          "reason": null
+                                                        },
+                                             "canResume": {
+                                                            "allowed": false,
+                                                            "modes": [],
+                                                            "reason": {
+                                                                        "code": "cap.resume.alive",
+                                                                        "text": "Déjà en cours"
+                                                                      }
+                                                          }
+                                           },
+                           "branch": null,
+                           "worktree": null,
+                           "workdir": null,
+                           "startedAt": 1794019100000,
+                           "endedAt": 1794020000000,
+                           "durationMs": 34000,
+                           "context": {
+                                        "usedTokens": 6120,
+                                        "maxTokens": 200000,
+                                        "percent": 3.1,
+                                        "exact": true,
+                                        "source": "statusline",
+                                        "asOf": 1794019610000
+                                      },
+                           "cost": {"usd":0.01,"estimated":true,"source":"statusline","asOf":1794019610000},
+                           "model": {"id":"claude-sonnet-5-5","label":"Sonnet 5.5"},
+                           "permissionMode": "manual",
+                           "codexMode": null,
+                           "modeHeld": null,
+                           "remoteControl": false,
+                           "subagents": [],
+                           "terminal": {
+                                         "available": true,
+                                         "level": "live_screen",
+                                         "reason": null,
+                                         "commandActive": false,
+                                         "hosted": true,
+                                         "screen": "idle"
+                                       },
+                           "outbox": null,
+                           "stats": {
+                                      "messages": 6,
+                                      "turns": 3,
+                                      "filesTouched": 0,
+                                      "linesAdded": 0,
+                                      "linesRemoved": 0
+                                    },
+                           "warnings": [],
+                           "experimental": false,
+                           "archived": true,
+                           "archivedAt": 1794020000000,
+                           "resumedFrom": null
+                         }
+            }
+}

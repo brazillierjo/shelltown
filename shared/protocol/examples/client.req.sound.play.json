@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1083",
+  "method": "sound.play",
+  "params": {"name":"success","looking":false,"preview":false}
+}

@@ -1,0 +1,12 @@
+{
+  "type": "request",
+  "id": "c-1047",
+  "method": "knowledge.put",
+  "params": {
+              "projectId": "prj_7f3a91c2",
+              "kind": "instructions",
+              "title": "House style",
+              "text": "Answer in French. Keep commit messages in English.",
+              "agents": "both"
+            }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "hook.permission",
+  "v": 1,
+  "requestId": "hk-7f19c2a6d4",
+  "challenge": "389a3eab0d3a7e69b6c61596dd6ad6c94ae801ad58100a0cea1546cde0a6cae3",
+  "inputSha256": "d0252408f49d0fd8801df1956624c490c02b31518fcbd041007574f68207144b",
+  "parentVerified": true,
+  "sentAt": 1794019988000,
+  "deadlineMs": 120000,
+  "inputTrust": {"accessibility":null,"postEvents":null},
+  "payload": {
+               "session_id": "0606b045-8167-4a08-be8c-9177ab39be04",
+               "transcript_path": "/Users/example/.claude/projects/-Users-example-projets-atlas/0606b045-8167-4a08-be8c-9177ab39be04.jsonl",
+               "cwd": "/Users/example/projets/atlas",
+               "prompt_id": "8d627b53-3562-41b0-94d5-b41eafa76f9f",
+               "permission_mode": "default",
+               "hook_event_name": "PermissionRequest",
+               "tool_name": "Bash",
+               "tool_input": {"command":"npm run build","description":"Reconstruit le projet"},
+               "permission_suggestions": [
+                                           {
+                                             "type": "addRules",
+                                             "rules": [{"toolName":"Bash","ruleContent":"npm run build *"}],
+                                             "behavior": "allow",
+                                             "destination": "localSettings"
+                                           }
+                                         ]
+             }
+}

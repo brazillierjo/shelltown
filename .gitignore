@@ -1,0 +1,22 @@
+# Build outputs
+build/
+# Compilation outputs: `build` is a link to `build.noindex`, which Spotlight does not index (only the app installed
+# in /Applications shows up in search).
+build
+build.noindex/
+dist/
+target/
+node_modules/
+.DS_Store
+*.xcuserstate
+
+# Test evidence (written under build/evidence) and local artifacts
+.playwright-cli/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Local settings and state
+.claude/
+.signing.local

@@ -1,0 +1,26 @@
+{
+  "type": "event",
+  "seq": 40150,
+  "at": 1794020000100,
+  "event": "project.updated",
+  "data": {
+            "project": {
+                         "id": "prj_b20e44d1",
+                         "name": "quai-nord",
+                         "hint": "…/clients/quai-nord",
+                         "kind": "git",
+                         "roomId": "rom_quai",
+                         "worktrees": 1,
+                         "repoConfig": {
+                                         "state": "changed",
+                                         "hooks": 2,
+                                         "mcpServers": 1,
+                                         "envKeys": 1,
+                                         "permissionRules": 0,
+                                         "reviewedAt": null
+                                       },
+                         "lastActiveAt": 1794019940000,
+                         "createdAt": 1794016400000
+                       }
+          }
+}

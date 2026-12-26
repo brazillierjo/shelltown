@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1042",
+  "method": "managed.restore",
+  "params": {"target":"claude_user_instructions","backupId":"aaaaaaaaaaaaaaaaaaaaaaaa"}
+}

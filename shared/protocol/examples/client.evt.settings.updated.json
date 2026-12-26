@@ -1,0 +1,8 @@
+{
+  "type": "event",
+  "seq": 40164,
+  "at": 1794020000240,
+  "event": "settings.updated",
+  "actor": {"kind":"principal","principalId":"prn_local","connectionId":"con_01JC8ZHOST"},
+  "data": {"scope":"principal","values":{"sound.enabled":true}}
+}

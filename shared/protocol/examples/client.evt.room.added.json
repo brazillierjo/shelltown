@@ -1,0 +1,22 @@
+{
+  "type": "event",
+  "seq": 40146,
+  "at": 1794020000060,
+  "event": "room.added",
+  "data": {
+            "room": {
+                      "id": "rom_quai",
+                      "projectId": "prj_b20e44d1",
+                      "kind": "project",
+                      "name": "Quai Nord",
+                      "nameIsCustom": true,
+                      "theme": "bistrot",
+                      "themeIsCustom": true,
+                      "row": 0,
+                      "order": 2,
+                      "seats": 4,
+                      "activeSessions": 1,
+                      "createdAt": 1794016400000
+                    }
+          }
+}

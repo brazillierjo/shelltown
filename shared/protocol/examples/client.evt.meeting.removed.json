@@ -1,0 +1,7 @@
+{
+  "type": "event",
+  "seq": 40155,
+  "at": 1794020000150,
+  "event": "meeting.removed",
+  "data": {"meetingId":"mtg_01JC95MEET"}
+}

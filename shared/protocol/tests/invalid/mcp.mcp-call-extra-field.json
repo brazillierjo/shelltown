@@ -1,0 +1,10 @@
+{
+  "type": "mcp.call",
+  "v": 1,
+  "id": 5,
+  "tool": "change_setting",
+  "key": "ui.ambiance",
+  "value": "nuit",
+  "what": null,
+  "scope": "engine"
+}

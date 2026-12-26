@@ -1,0 +1,10 @@
+{
+  "type": "request",
+  "id": "c-1040",
+  "method": "managed.propose",
+  "params": {
+              "target": "claude_user_instructions",
+              "text": "Run all checks.\n",
+              "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+}

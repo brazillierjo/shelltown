@@ -1,0 +1,10 @@
+{
+  "name": "Shelltown",
+  "bundleId": "app.shelltown.mac",
+  "notchBundleId": "app.shelltown.mac.notch",
+  "engineIdentifier": "app.shelltown.mac.engine",
+  "hookIdentifier": "app.shelltown.mac.hook",
+  "mcpIdentifier": "app.shelltown.mac.mcp",
+  "dataDirName": "Shelltown",
+  "repository": "https://github.com/brazillierjo/shelltown"
+}

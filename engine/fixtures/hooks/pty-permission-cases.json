@@ -1,0 +1,505 @@
+[
+ {
+  "case": "term-yes-while-hook-none",
+  "tag": "wait20-none",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.0,
+    true
+   ],
+   [
+    5.04,
+    false
+   ]
+  ],
+  "hook_end_rel": null,
+  "hook_signal": null,
+  "hook_action": null,
+  "hook_exit": null,
+  "prompt_still_open_after_observe": false,
+  "tool_ran_rel": 5.12,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe wait20-none ok\n\n<system-reminder>\n<total_tokens>14997147 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2a"
+ },
+ {
+  "case": "term-no-while-hook-none",
+  "tag": "wait21-none",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.0,
+    true
+   ],
+   [
+    5.04,
+    false
+   ]
+  ],
+  "hook_end_rel": null,
+  "hook_signal": [
+   15,
+   5.04
+  ],
+  "hook_action": null,
+  "hook_exit": null,
+  "prompt_still_open_after_observe": false,
+  "tool_ran_rel": null,
+  "tool_result": null,
+  "session": "i2a"
+ },
+ {
+  "case": "term-no-while-hook-allow",
+  "tag": "wait22-allow",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.02,
+    true
+   ],
+   [
+    5.03,
+    false
+   ]
+  ],
+  "hook_end_rel": null,
+  "hook_signal": [
+   15,
+   5.04
+  ],
+  "hook_action": null,
+  "hook_exit": null,
+  "prompt_still_open_after_observe": false,
+  "tool_ran_rel": null,
+  "tool_result": null,
+  "session": "i2a"
+ },
+ {
+  "case": "term-yes-while-hook-deny",
+  "tag": "wait23-deny",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.02,
+    true
+   ],
+   [
+    5.03,
+    false
+   ]
+  ],
+  "hook_end_rel": null,
+  "hook_signal": null,
+  "hook_action": null,
+  "hook_exit": null,
+  "prompt_still_open_after_observe": false,
+  "tool_ran_rel": 5.06,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe wait23-deny ok\n\n<system-reminder>\n<total_tokens>14999791 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2a"
+ },
+ {
+  "case": "hook-allow-slow",
+  "tag": "wait4-allow",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.01,
+    true
+   ],
+   [
+    4.05,
+    false
+   ]
+  ],
+  "hook_end_rel": 4.01,
+  "hook_signal": null,
+  "hook_action": "allow",
+  "hook_exit": 0,
+  "prompt_still_open_after_observe": false,
+  "tool_ran_rel": 4.13,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe wait4-allow ok\n\n<system-reminder>\n<total_tokens>14997149 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2b"
+ },
+ {
+  "case": "hook-deny-slow",
+  "tag": "wait5-deny",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.01,
+    true
+   ],
+   [
+    5.05,
+    false
+   ]
+  ],
+  "hook_end_rel": 5.01,
+  "hook_signal": null,
+  "hook_action": "deny",
+  "hook_exit": 0,
+  "prompt_still_open_after_observe": false,
+  "tool_ran_rel": null,
+  "tool_result": {
+   "is_error": true,
+   "content": "Refuse par le hook de test\n\n<system-reminder>\n<total_tokens>14999887 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2b"
+ },
+ {
+  "case": "hook-allow-fast",
+  "tag": "allow",
+  "prompt_visible_0.5s": false,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.01,
+    true
+   ],
+   [
+    4.05,
+    false
+   ],
+   [
+    7.85,
+    true
+   ],
+   [
+    12.91,
+    false
+   ],
+   [
+    16.68,
+    true
+   ],
+   [
+    16.69,
+    false
+   ]
+  ],
+  "hook_end_rel": 16.68,
+  "hook_signal": null,
+  "hook_action": "allow",
+  "hook_exit": 0,
+  "prompt_still_open_after_observe": false,
+  "tool_ran_rel": 16.7,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe allow ok\n\n<system-reminder>\n<total_tokens>14999891 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2b"
+ },
+ {
+  "case": "hook-deny-fast",
+  "tag": "deny",
+  "prompt_visible_0.5s": false,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.01,
+    true
+   ],
+   [
+    5.05,
+    false
+   ],
+   [
+    8.82,
+    true
+   ],
+   [
+    8.84,
+    false
+   ],
+   [
+    12.51,
+    true
+   ],
+   [
+    12.54,
+    false
+   ]
+  ],
+  "hook_end_rel": 12.53,
+  "hook_signal": null,
+  "hook_action": "deny",
+  "hook_exit": 0,
+  "prompt_still_open_after_observe": false,
+  "tool_ran_rel": null,
+  "tool_result": {
+   "is_error": true,
+   "content": "Refuse par le hook de test\n\n<system-reminder>\n<total_tokens>14999891 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2b"
+ },
+ {
+  "case": "hook-deny-interrupt",
+  "tag": "denyint",
+  "prompt_visible_0.5s": false,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.02,
+    true
+   ],
+   [
+    0.01,
+    false
+   ]
+  ],
+  "hook_end_rel": 0.0,
+  "hook_signal": null,
+  "hook_action": "denyint",
+  "hook_exit": 0,
+  "prompt_still_open_after_observe": false,
+  "tool_ran_rel": null,
+  "tool_result": null,
+  "session": "i2b"
+ },
+ {
+  "case": "hook-none",
+  "tag": "none",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.02,
+    true
+   ],
+   [
+    2.56,
+    false
+   ]
+  ],
+  "hook_end_rel": 0.0,
+  "hook_signal": null,
+  "hook_action": "none",
+  "hook_exit": 0,
+  "prompt_still_open_after_observe": true,
+  "tool_ran_rel": 2.58,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe none ok\n\n<system-reminder>\nThe task tools haven't been used recently. If you're working on tasks that would benefit from tracking progress, consider using TaskCreate to add new tasks and TaskUpdate to update task status (set to in_progress when starting, completed when done). Also consider cle"
+  },
+  "session": "i2b"
+ },
+ {
+  "case": "hook-exit2",
+  "tag": "exit2",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.02,
+    true
+   ],
+   [
+    2.55,
+    false
+   ]
+  ],
+  "hook_end_rel": 0.0,
+  "hook_signal": null,
+  "hook_action": "exit2",
+  "hook_exit": 2,
+  "prompt_still_open_after_observe": true,
+  "tool_ran_rel": 2.58,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe exit2 ok\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2b"
+ },
+ {
+  "case": "hook-exit1",
+  "tag": "exit1",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.01,
+    true
+   ],
+   [
+    2.56,
+    false
+   ]
+  ],
+  "hook_end_rel": 0.0,
+  "hook_signal": null,
+  "hook_action": "exit1",
+  "hook_exit": 1,
+  "prompt_still_open_after_observe": true,
+  "tool_ran_rel": 2.58,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe exit1 ok\n\n<system-reminder>\n<total_tokens>14999892 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2b"
+ },
+ {
+  "case": "hook-garbage",
+  "tag": "garbage",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.02,
+    true
+   ],
+   [
+    2.55,
+    false
+   ]
+  ],
+  "hook_end_rel": 0.0,
+  "hook_signal": null,
+  "hook_action": "garbage",
+  "hook_exit": 0,
+  "prompt_still_open_after_observe": true,
+  "tool_ran_rel": 2.58,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe garbage ok\n\n<system-reminder>\n<total_tokens>14999890 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2b"
+ },
+ {
+  "case": "hook-updated-input",
+  "tag": "updated",
+  "prompt_visible_0.5s": false,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.0,
+    true
+   ],
+   [
+    0.02,
+    false
+   ]
+  ],
+  "hook_end_rel": 0.0,
+  "hook_signal": null,
+  "hook_action": "updated",
+  "hook_exit": 0,
+  "prompt_still_open_after_observe": false,
+  "tool_ran_rel": 0.02,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe rewritten ok\n\n<system-reminder>\n<total_tokens>14999889 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2b"
+ },
+ {
+  "case": "keys-then-hook-allow",
+  "tag": "wait6-allow",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.01,
+    true
+   ],
+   [
+    6.04,
+    false
+   ]
+  ],
+  "hook_end_rel": 6.0,
+  "hook_signal": null,
+  "hook_action": "allow",
+  "hook_exit": 0,
+  "prompt_still_open_after_observe": false,
+  "tool_ran_rel": 6.06,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe wait6-allow ok\n\n<system-reminder>\nThe task tools haven't been used recently. If you're working on tasks that would benefit from tracking progress, consider using TaskCreate to add new tasks and TaskUpdate to update task status (set to in_progress when starting, completed when done). Also consi"
+  },
+  "session": "i2b"
+ },
+ {
+  "case": "hook-sigkill",
+  "tag": "wait24-none",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.0,
+    true
+   ],
+   [
+    6.03,
+    false
+   ]
+  ],
+  "hook_end_rel": null,
+  "hook_signal": null,
+  "hook_action": null,
+  "hook_exit": null,
+  "prompt_still_open_after_observe": true,
+  "tool_ran_rel": 6.05,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe wait24-none ok\n\n<system-reminder>\n<total_tokens>14999888 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2b"
+ },
+ {
+  "case": "hook-timeout5",
+  "tag": "wait20-allow",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.0,
+    true
+   ],
+   [
+    9.56,
+    false
+   ]
+  ],
+  "hook_end_rel": null,
+  "hook_signal": [
+   15,
+   4.99
+  ],
+  "hook_action": null,
+  "hook_exit": null,
+  "prompt_still_open_after_observe": true,
+  "tool_ran_rel": 9.68,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe wait20-allow ok\n\n<system-reminder>\n<total_tokens>14997150 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2c"
+ },
+ {
+  "case": "hook-timeout5-none-answer-after",
+  "tag": "wait25-none",
+  "prompt_visible_0.5s": true,
+  "prompt_transitions_rel_hook": [
+   [
+    -0.01,
+    true
+   ],
+   [
+    8.56,
+    false
+   ]
+  ],
+  "hook_end_rel": null,
+  "hook_signal": [
+   15,
+   4.99
+  ],
+  "hook_action": null,
+  "hook_exit": null,
+  "prompt_still_open_after_observe": true,
+  "tool_ran_rel": 8.58,
+  "tool_result": {
+   "is_error": false,
+   "content": "probe wait25-none ok\n\n<system-reminder>\n<total_tokens>14999884 tokens left</total_tokens>\n</system-reminder>"
+  },
+  "session": "i2c"
+ }
+]

@@ -1,0 +1,52 @@
+===== SNAPSHOT hook-none +0.5s t=+30.44s =====
+
+
+⏺ Fin hook-deny-slow
+
+✻ Worked for 0s · done 1:45 AM
+
+❯ SCENARIO:case-hook-allow-fast Execute avec Bash : ./probe.sh allow, puis reponds.
+
+  Ran 1 shell command
+  ⎿  Allowed by PermissionRequest hook
+
+⏺ Fin hook-allow-fast
+
+✻ Baked for 0s · done 1:45 AM
+
+❯ SCENARIO:case-hook-deny-fast Execute avec Bash : ./probe.sh deny, puis reponds.
+
+  Ran 1 shell command
+  ⎿  Denied by PermissionRequest hook
+
+⏺ Fin hook-deny-fast
+
+✻ Brewed for 0s · done 1:45 AM
+
+❯ SCENARIO:case-hook-deny-interrupt Execute avec Bash : ./probe.sh denyint, puis reponds.
+
+  Ran 1 shell command
+  ⎿  Interrupted · What should Claude do instead?
+
+✻ Cooked for 0s · done 1:45 AM
+
+❯ SCENARIO:case-hook-none Execute avec Bash : ./probe.sh none, puis reponds.
+
+  Probing
+  ⎿  $ ./probe.sh none
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ probe
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ ./probe.sh none
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ This command requires approval
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and don’t ask again for: ./probe.sh none *
+   3. No
+
+ Esc to cancel · Tab to amend
+

@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1014",
+  "method": "search",
+  "params": {"query":"cache","scope":{"projectId":"prj_7f3a91c2"},"kinds":["session","message"],"limit":20}
+}

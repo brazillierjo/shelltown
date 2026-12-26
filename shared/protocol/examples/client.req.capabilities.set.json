@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1043",
+  "method": "capabilities.set",
+  "params": {"projectId":"prj_7f3a91c2","capabilityId":"cap_01SKILLADS0","scope":"user","enabled":false}
+}

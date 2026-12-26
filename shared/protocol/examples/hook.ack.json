@@ -1,0 +1,7 @@
+{
+  "type": "hook.ack",
+  "requestId": "hk-7f19c2a6d4",
+  "challenge": "389a3eab0d3a7e69b6c61596dd6ad6c94ae801ad58100a0cea1546cde0a6cae3",
+  "inputSha256": "d0252408f49d0fd8801df1956624c490c02b31518fcbd041007574f68207144b",
+  "permissionId": "prm_5f0c9a7e2b1d48c6a3e7d90b1c2f6a48"
+}

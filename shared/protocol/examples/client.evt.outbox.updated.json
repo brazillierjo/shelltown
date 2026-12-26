@@ -1,0 +1,20 @@
+{
+  "type": "event",
+  "seq": 40143,
+  "at": 1794020000030,
+  "event": "outbox.updated",
+  "data": {
+            "sessionId": "ses_01JC8Z3KAT",
+            "items": [
+                       {
+                         "messageId": "msg_01JC93H004",
+                         "text": "Lance aussi les tests du module de paiement",
+                         "truncated": false,
+                         "attachments": 0,
+                         "at": 1794019980000,
+                         "state": "queued",
+                         "maybeDelivered": false
+                       }
+                     ]
+          }
+}

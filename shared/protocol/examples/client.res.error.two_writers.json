@@ -1,0 +1,14 @@
+{
+  "type": "response",
+  "id": "c-1094",
+  "ok": false,
+  "error": {
+             "code": "two_writers",
+             "message": "Un processus vivant écrit déjà dans cette session",
+             "retryable": false,
+             "reason": {
+                         "code": "error.two_writers",
+                         "text": "Un processus vivant écrit déjà dans cette session"
+                       }
+           }
+}

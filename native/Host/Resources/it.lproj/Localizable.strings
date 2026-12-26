@@ -1,0 +1,92 @@
+/* Application menu */
+"menu.about" = "Informazioni su %@";
+"menu.services" = "Servizi";
+"menu.hide" = "Nascondi %@";
+"menu.hideOthers" = "Nascondi altre";
+"menu.showAll" = "Mostra tutte";
+"menu.quit" = "Esci da %@";
+
+/* Edit */
+"menu.edit" = "Modifica";
+"menu.undo" = "Annulla";
+"menu.redo" = "Ripeti";
+"menu.cut" = "Taglia";
+"menu.copy" = "Copia";
+"menu.paste" = "Incolla";
+"menu.selectAll" = "Seleziona tutto";
+
+/* View */
+"menu.view" = "Vista";
+"menu.fullscreen" = "Attiva schermo intero";
+
+/* Window */
+"menu.window" = "Finestra";
+"menu.minimize" = "Riduci";
+"menu.zoom" = "Zoom";
+"menu.close" = "Chiudi";
+"menu.showWindow" = "Mostra %@";
+"menu.bringAll" = "Porta tutto in primo piano";
+
+/* Asked before opening a link */
+"link.title" = "Aprire questo link nel browser?";
+"link.details" = "Host: %@\n\nIndirizzo completo:\n%@";
+"link.idn" = "Questo nome di dominio contiene caratteri internazionali: verifica che non si spacci per un altro.";
+"link.cancel" = "Annulla";
+"link.open" = "Apri";
+"browser.dialog.title" = "La pagina %@ dice:";
+"browser.dialog.ok" = "OK";
+"browser.dialog.cancel" = "Annulla";
+"browser.dialog.stop" = "Blocca le finestre di dialogo di questa pagina";
+"browser.notice.download" = "Questa pagina ha avviato un download. Il browser di Shelltown non scarica file.";
+"browser.notice.password" = "Questa pagina chiede una password. Il browser di Shelltown non accetta password.";
+"browser.notice.open" = "Apri nel tuo browser";
+"browser.notice.close" = "Chiudi";
+"browser.notice.dialogs" = "Le finestre di dialogo di questa pagina non vengono mostrate.";
+"browser.notice.showDialogs" = "Mostrale di nuovo";
+
+"menu.settings" = "Impostazioni…";
+"settings.title" = "Impostazioni";
+
+/* Go menu */
+"menu.go" = "Vai";
+"menu.go.search" = "Cerca…";
+"menu.go.new" = "Nuova sessione…";
+"menu.go.waiting" = "Prossimo agente in attesa";
+"menu.go.legend" = "Aiuto";
+"menu.go.dashboard" = "Pannello dei progetti";
+"menu.go.terminals" = "Tutti i terminali";
+"menu.go.sidebar" = "Mostra o nascondi la barra laterale";
+
+/* Asked before quitting while work is running */
+"quit.title" = "Uscire da %@ e interrompere il lavoro in corso?";
+"quit.intro" = "Uscire ora interrompe:";
+"quit.sessions" = "Sessioni al lavoro o in attesa: %d";
+"quit.meetings" = "Riunioni in corso: %d";
+"quit.outro" = "Le sessioni in un terminale o in Claude Desktop continuano. Una sessione interrotta si riprende dalla sua finestra.";
+"quit.unknown.title" = "%@ non ha potuto verificare cosa è in esecuzione";
+"quit.unknown.body" = "Uscire potrebbe interrompere sessioni al lavoro. Quelle in un terminale o in Claude Desktop continuano.";
+"quit.confirm" = "Esci e interrompi";
+"quit.confirmUnknown" = "Esci comunque";
+"quit.cancel" = "Annulla";
+"launch.stillQuitting.title" = "%@ si sta ancora chiudendo";
+"launch.stillQuitting.body" = "Il %@ precedente non ha ancora finito di chiudersi. Attendi un momento, poi riapri %@.";
+"launch.stillQuitting.ok" = "OK";
+
+"quit.queuedMessages" = "Messaggi in attesa di consegna: %d";
+
+/* About panel and Help menu */
+"about.text" = "Gratuito e open source. Indipendente da Anthropic e OpenAI.";
+"menu.help" = "Aiuto";
+"menu.help.report" = "Segnala un problema…";
+"menu.help.repository" = "%@ su GitHub";
+"menu.help.tour" = "Rivedi la visita guidata della demo";
+"menu.help.acknowledgements" = "Ringraziamenti";
+
+/* The Manhattan view's weather (Weather.swift, WeatherPolicy.swift) */
+"settings.weather.section" = "Meteo";
+"settings.weather.on" = "Meteo nella vista Manhattan";
+"settings.weather.on.help" = "Disattivato, non viene inviato nulla. Attivato, la città che scrivi va ad Apple per trovarla, e la sua posizione, arrotondata a circa 11 km, va a MET Norway al massimo ogni 30 minuti mentre la vista Manhattan è visibile. Nient’altro. Dati meteo di MET Norway (CC BY 4.0).";
+"settings.weather.city" = "Città";
+"settings.weather.city.placeholder" = "Scrivi una città";
+"settings.weather.place" = "Luogo";
+"settings.weather.notFound" = "Non trovata";

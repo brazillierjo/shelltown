@@ -1,0 +1,14 @@
+{
+  "type": "response",
+  "id": "c-1093",
+  "ok": false,
+  "error": {
+             "code": "capability_denied",
+             "message": "Lancée dans un terminal : arrête-la depuis ce terminal",
+             "retryable": false,
+             "reason": {
+                         "code": "cap.stop.terminal",
+                         "text": "Lancée dans un terminal : arrête-la depuis ce terminal"
+                       }
+           }
+}

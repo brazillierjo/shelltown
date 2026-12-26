@@ -1,0 +1,71 @@
+{
+  "type": "response",
+  "id": "c-1038",
+  "ok": true,
+  "result": {
+              "projectId": "prj_7f3a91c2",
+              "sessionId": "ses_01JC8Z3KAT",
+              "repoState": {
+                             "state": "unreviewed",
+                             "hooks": 0,
+                             "mcpServers": 1,
+                             "envKeys": 0,
+                             "permissionRules": 0,
+                             "reviewedAt": null
+                           },
+              "live": {"known":true,"reason":null},
+              "providers": [
+                             {"provider":"claude","status":"ok","skipped":0},
+                             {"provider":"codex","status":"ok","skipped":0}
+                           ],
+              "items": [
+                         {
+                           "id": "cap_01SKILLADS0",
+                           "provider": "claude",
+                           "kind": "skill",
+                           "name": "review-checklist",
+                           "description": "Walk through the review checklist before a pull request.",
+                           "scope": "user",
+                           "from": ".claude/skills/review-checklist",
+                           "state": "loaded",
+                           "status": null,
+                           "transport": null,
+                           "target": null,
+                           "envNames": [],
+                           "headerNames": []
+                         },
+                         {
+                           "id": "cap_01MCPTRACKR0",
+                           "provider": "claude",
+                           "kind": "mcp_server",
+                           "name": "tracker",
+                           "description": null,
+                           "scope": "project",
+                           "from": ".mcp.json",
+                           "state": "needs_approval",
+                           "status": null,
+                           "transport": "http",
+                           "target": "https://tracker.example.com",
+                           "envNames": [],
+                           "headerNames": ["Authorization"]
+                         },
+                         {
+                           "id": "cap_01CODEXMCP00",
+                           "provider": "codex",
+                           "kind": "mcp_server",
+                           "name": "docs",
+                           "description": null,
+                           "scope": "user",
+                           "from": ".codex/config.toml",
+                           "state": "available",
+                           "status": null,
+                           "transport": "stdio",
+                           "target": "docs-server",
+                           "envNames": ["DOCS_TOKEN"],
+                           "headerNames": []
+                         }
+                       ],
+              "truncated": false,
+              "otherCommands": 42
+            }
+}

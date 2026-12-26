@@ -1,0 +1,277 @@
+/* Conversation panel: it lies over the right of the window, the office unmoved under it; the HUD's controls keep to the rest (the
+   HUD's box ends where the panel begins, `--dock`, set by core/stage.ts) and the layer sits just past that edge. Drawn in pixel art
+   like the office: a stepped brass edge, a raised header plate, square pixel tiles and pixel pictograms (ui/pixel-glyphs.ts); the
+   text stays the interface's, the terminal the CLI's. It is the CLI's own terminal, framed: a header, a status strip that is
+   empty unless there is something to act on, the terminal (or a placard with one action), a slim status bar. One line of information
+   per region; what is secondary (the name of a value, the details of a state) comes on hover, on focus or behind "Details" and "More". */
+/* Above what the HUD anchors in the world (bubbles, cards, popups: 7 to 9), under its modals (20): enlarged, the panel hides them. */
+.cw-layer { position: fixed; top: var(--top); bottom: 0; left: 100%; width: var(--dock-conv); z-index: var(--z-window); pointer-events: none; }
+/* "Enlarge", or a window too narrow to share: the panel lies over the stage, between the sidebar and the tools' dock, under the top bar. */
+.cw-layer.cover { left: var(--side); width: auto; right: calc(-1 * var(--dock-conv)); }
+.cw-layer[hidden], .cw-layer [hidden] { display: none !important; }
+/* Popped out: a window over the office where the person put it (ui/float.ts sets its place and size), its ring all around. */
+.cw-layer.float { bottom: auto; }
+.cw-layer.float .cw { box-shadow: 0 0 0 var(--px) var(--accent), 0 0 0 calc(2 * var(--px)) var(--bg), 4px 6px 0 calc(2 * var(--px)) var(--shade-3); }
+/* The edge, three interface pixels: a dark outline, brass, and a lit inner line. */
+.cw { position: absolute; inset: 0; display: flex; flex-direction: column; box-sizing: border-box; pointer-events: auto; overflow: hidden; background: var(--surface); color: var(--text);
+  box-shadow: inset var(--px) 0 0 0 color-mix(in srgb, var(--accent) 30%, var(--surface)), calc(-1 * var(--px)) 0 0 0 var(--accent), calc(-2 * var(--px)) 0 0 0 var(--bg);
+  font: 13px/1.4 var(--font); }
+.cw-layer.cover .cw { box-shadow: none; }
+.cw:focus { outline: none; }
+/* The panel's edge: a strip that straddles the ring. Dragged, or moved with the arrow keys, it sets the width; the ring lights up. */
+.cw-grip { position: absolute; top: 0; bottom: 0; left: -5px; width: 10px; z-index: 2; pointer-events: auto; cursor: col-resize; touch-action: none; }
+.cw-grip::after { content: ''; position: absolute; top: 0; bottom: 0; left: 3px; width: var(--px); background: transparent; transition: background-color 120ms ease; }
+/* Its handle: three brass pixels half-way down, faint until the edge is pointed at. */
+.cw-grip::before { content: ''; position: absolute; top: 50%; left: 4px; width: var(--px); height: var(--px); background: var(--accent); opacity: 0.55;
+  box-shadow: 0 calc(-3 * var(--px)) 0 var(--accent), 0 calc(3 * var(--px)) 0 var(--accent); }
+@media (hover: hover) and (pointer: fine) { .cw-grip:hover::after { background: var(--accent); } }
+.cw-layer.resizing .cw-grip::after, .cw-grip:focus-visible::after { background: var(--accent); }
+.cw-grip:focus-visible { outline: none; }
+@media (hover: hover) and (pointer: fine) { .cw-grip:hover::before { opacity: 1; } }
+/* While the edge moves, a frame under the pointer must not take its events. */
+.cw-layer.resizing .cw-frame { pointer-events: none; }
+
+/* The hosted terminal (terminal-view.ts): the CLI's own screen, in the well colour. A file dragged over it shows where it lands. */
+.tv { position: absolute; inset: 0; z-index: 1; box-sizing: border-box; padding: 8px 2px 4px 12px; background: var(--well); }
+.tv.drop { box-shadow: inset 0 0 0 2px var(--work); }
+.tv-screen { width: 100%; height: 100%; }
+.tv .xterm { height: 100%; }
+/* xterm.css paints the viewport black (imported before this sheet, in index.ts): the rows that do not fill the height stay the well. */
+.tv .xterm-viewport { background-color: var(--well); }
+.tv-note { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: 86%; padding: 6px 14px; background: var(--surface-3); color: var(--text); font-size: 13px; box-shadow: var(--ring), var(--lift); }
+
+/* Header: portrait, title, one line (project, branch); the tools on the right. Nothing overlaps (issue #51): the identity keeps at least
+   200 px, otherwise the tools move to their own row, right-aligned; a link too long ends in "…" (its title is the tooltip). */
+/* The header is a raised plate: a lit top pixel, a dark bottom pixel. */
+.cw-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 10px 10px 12px; flex: none; background: var(--surface-2);
+  box-shadow: inset 0 var(--px) 0 var(--veil-2), inset 0 calc(-1 * var(--px)) 0 var(--shade-3); }
+.cw-portrait { width: 52px; height: 52px; flex: none; background: var(--surface-2); display: grid; place-items: end center; overflow: hidden; clip-path: var(--px-notch); }
+.cw-portrait canvas { width: 48px; height: 52px; image-rendering: pixelated; }
+.cw-id { flex: 1 1 200px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+.cw-tline { display: flex; align-items: flex-start; gap: 7px; min-width: 0; }
+.cw-tline .cw-ai { margin-top: 3px; }
+.cw-ai { flex: none; display: inline-flex; }
+/* The title is the conversation's name: two lines before it is cut, whatever the panel's width. */
+.cw-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-width: 0; font-size: 15px; font-weight: 650; line-height: 1.3; letter-spacing: 0.01em;
+  white-space: normal; overflow: hidden; overflow-wrap: anywhere; cursor: text; }
+.cw-sub { display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; height: 18px; color: var(--text-2); font-size: 13px; white-space: nowrap; overflow: hidden; }
+/* The line takes no room when none of its items shows. */
+.cw-sub:not(:has(> :not([hidden]))) { display: none; }
+/* A chip is not truncated to "fix/s…": too long, it wraps onto a second line that the frame hides; the least useful ones come last. */
+.cw-sub .chip-i { flex: none; max-width: 16em; overflow: hidden; text-overflow: ellipsis; }
+/* A dot between two items that show, whichever are hidden. */
+.cw-sub .chip-i:not([hidden]) ~ .chip-i::before { content: '·'; margin: 0 7px; color: color-mix(in srgb, var(--text-2) 45%, transparent); }
+.cw-sub .chip-i .mi { display: inline-block; width: 9px; height: 9px; margin-right: 5px; vertical-align: 0; }
+.chip-todos { flex: none; padding: 0; border: 0; background: none; color: var(--text); font: inherit; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .chip-todos:hover { color: var(--accent); } }
+.cw-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; align-items: center; max-width: 100%; margin-left: auto; }
+/* Tools: square pixel tiles with the bevel, pressed one pixel down; a pressed tool is lit brass. */
+.cw-ibtn { position: relative; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: var(--surface); color: var(--text-2); cursor: pointer;
+  box-shadow: var(--bevel), inset 0 0 0 1px var(--edge); transition: background-color 120ms ease, color 120ms ease; }
+.cw-ibtn:active { transform: translateY(var(--px)); box-shadow: inset 0 0 0 1px var(--edge); }
+.cw-ibtn.on { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); box-shadow: inset 0 var(--px) 0 var(--shade-2), inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+.cw-ibtn:disabled { opacity: 0.4; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .cw-ibtn:not(:disabled):hover { background: var(--veil-2); color: var(--text); } }
+.cw-link { border: 0; background: transparent; color: var(--text-2); height: 32px; padding: 0 10px; font: 600 13px var(--font); cursor: pointer; transition: transform 100ms var(--ease-out), background-color 120ms ease, color 120ms ease; }
+.cw-link:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .cw-link:hover { background: var(--veil-2); color: var(--text); } }
+.cw-ibtn:focus-visible, .cw-link:focus-visible, .chip-todos:focus-visible, .cw-sx:focus-visible, .cw-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.cw-todos { list-style: none; margin: 0; padding: 8px 16px 10px; display: grid; gap: 3px; font-size: 13px; border-bottom: 1px solid var(--veil-1); max-height: 140px; overflow: auto; flex: none; }
+.cw-todos .td::before { content: '○'; display: inline-block; width: 1.4em; opacity: 0.6; }
+.cw-todos .td.in_progress::before { content: '◐'; color: var(--work); opacity: 1; }
+.cw-todos .td.done::before { content: '●'; color: var(--work); opacity: 0.8; }
+.cw-todos .td.done { text-decoration: line-through; opacity: 0.6; }
+
+.cw-body { position: relative; flex: 1; min-height: 0; background: var(--well); }
+.cw-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; color-scheme: dark; }
+
+/* Status strip: one line per thing to act on, nothing when there is none. The shape says the kind, never the colour alone: a diamond
+   waits for the person or failed, a triangle is a warning, a square is a fact that fades. */
+.cw-strip { flex: none; display: grid; box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--shade-2); }
+.cw-sl { display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 0 8px 0 14px; color: var(--text); font-size: 13px; transition: opacity var(--t-in) var(--ease-out); }
+/* A new line fades in where it lands (a fade only: the strip's height changes at once, so the terminal is resized once). */
+@starting-style { .cw-sl { opacity: 0; } }
+.cw-sl + .cw-sl { border-top: 1px solid var(--veil-1); }
+.cw-sl::before { content: ''; flex: none; width: 8px; height: 8px; background: var(--text-2); }
+.cw-sl:is(.act, .bad)::before { background: var(--wait); clip-path: var(--px-diamond); }
+.cw-sl.warn::before { background: var(--alert); clip-path: var(--px-triangle); }
+.sl-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cw-sl.info .sl-t { color: var(--text-2); }
+.cw-sl .btn { flex: none; }
+.cw-sx { flex: none; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: var(--text-2); font: 16px/1 var(--font); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .cw-sx:hover { color: var(--text); background: var(--veil-2); } }
+
+/* Placard: the session has no terminal here. A title (its state in words), one sentence, one button; the rest behind "Details". */
+.cw-placard { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; box-sizing: border-box; padding: 24px; overflow: auto; background: var(--well); }
+.pl-card { display: grid; justify-items: start; gap: 8px; width: min(440px, 100%); }
+.pl-card:focus { outline: none; }
+.pl-title { margin: 0; color: var(--text-hi); font: 700 16px/1.25 var(--font); }
+.pl-line { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.45; }
+.pl-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 8px; }
+.pl-more::after { content: ''; display: inline-block; width: 8px; height: 4px; margin-left: 7px; vertical-align: 2px; background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.pl-more[aria-expanded='true']::after { clip-path: polygon(0 100%, 100% 100%, 50% 0); }
+.pl-details { display: grid; justify-items: start; gap: 6px; width: 100%; padding-top: 10px; border-top: 1px solid var(--line); color: var(--text-2); font-size: 12px; line-height: 1.45; }
+.pl-details p { margin: 0; }
+
+/* Status bar: what the CLI's screen says (a shape and a word), the model and the context, one hint that goes once used. */
+.cw-bar { flex: none; display: flex; align-items: center; gap: 14px; height: 26px; padding: 0 12px 0 14px; box-shadow: inset 0 var(--px) 0 var(--surface-2); background: var(--well); color: var(--text-2); font: 500 12px var(--font); white-space: nowrap; overflow: hidden; }
+.sb-state { flex: none; display: inline-flex; align-items: center; gap: 7px; }
+.sb-state::before { content: ''; flex: none; width: 8px; height: 8px; box-sizing: border-box; border: var(--px) solid currentColor; }
+.sb-state[data-shape='disc'] { color: var(--work); }
+.sb-state[data-shape='disc']::before { border: 0; background: currentColor; clip-path: var(--px-disc); }
+.sb-state[data-shape='ring'] { color: var(--rest); }
+.sb-state[data-shape='ring']::before { clip-path: var(--px-disc); }
+.sb-state[data-shape='diamond'] { color: var(--wait); }
+.sb-state[data-shape='diamond']::before { border: 0; background: currentColor; clip-path: var(--px-diamond); }
+.sb-mode { flex: none; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+/* Claude Code's mode is a button: a click asks for the next one (Shift+Tab). Codex's is only said. */
+.sb-mode:not(:disabled) { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.sb-mode:disabled { cursor: default; }
+@media (hover: hover) and (pointer: fine) { .sb-mode:not(:disabled):hover { color: var(--text-hi); } }
+.sb-mode:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sb-mode[data-risky] { color: var(--alert); }
+.sb-model { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.sb-hint { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-3); }
+/* In the hint's place: why the mode is the cautious one rather than the default of Settings (issue 152), and its way out. */
+.sb-why { margin-left: auto; min-width: 0; display: flex; align-items: center; gap: 8px; color: var(--text-3); }
+.sb-why[hidden] { display: none; }
+.sb-why-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sb-act { flex: none; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.sb-act:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The bar's own tools before the microphone: the terminals' font, Remote Control. */
+.sb-tools { flex: none; display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.sb-hint:not([hidden]) ~ .sb-tools, .sb-why:not([hidden]) ~ .sb-tools, .sb-dict:not([hidden]) ~ .sb-tools { margin-left: 0; }
+.sb-tool { flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--text-2); cursor: pointer; }
+.sb-tool .gl { width: 16px; height: 16px; }
+.sb-tool:hover:not(:disabled), .sb-tool.on { color: var(--text-hi); }
+.sb-tool[aria-pressed='true'] { color: var(--work); }
+.sb-tool:disabled { opacity: 0.4; cursor: default; }
+.sb-tool:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cw-bar.dictating > .sb-tools { display: none; }
+/* The terminals' font: each font named in its own face, then the size, over the status bar. */
+.cw-openin.cw-fontmenu { top: auto; bottom: 32px; width: min(280px, calc(100% - 20px)); max-height: min(560px, calc(100% - 96px)); overflow-y: auto; }
+.fm-list { display: grid; gap: 1px; }
+.fm-font.on { background: var(--surface-3); }
+.fm-size { display: flex; align-items: center; gap: 4px; margin-top: 4px; padding: 6px 2px 0 10px; box-shadow: 0 -1px 0 var(--line); }
+.fm-size-t { flex: 1; color: var(--text-2); font: 500 12px var(--font); }
+.cw-mi.fm-step { width: 32px; justify-content: center; padding: 4px 0; font: 600 15px/1 var(--font); }
+.cw-openin.cw-dictmenu { left: auto; right: 10px; width: min(260px, calc(100% - 20px)); }
+.fm-font .dl-mark { margin-left: auto; color: var(--text-3); font: 500 11px var(--font); }
+.fm-hint { margin: 6px 10px 2px; color: var(--text-3); font: 500 11px/1.35 var(--font); }
+/* The microphone, last on the bar; while it listens (or has something to say) its line takes the place of the bar's facts. */
+.sb-mic { flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: var(--text-2); cursor: pointer; }
+.sb-mic .gl, .sd-x .gl { width: 16px; height: 16px; }
+.sb-mic:hover:not(:disabled) { color: var(--text); }
+.sb-mic.on { color: var(--term-red); }
+.sb-mic:disabled { opacity: 0.4; cursor: default; }
+/* The dictation's language ("FR") and the microphone, 2 px apart like the tools, the pair against the bar's end. */
+.sb-mics { flex: none; display: flex; align-items: center; gap: 2px; margin-right: -6px; }
+.sb-tool.sb-lang { width: auto; min-width: 24px; padding: 0 3px; font: 600 10px/1 var(--font); letter-spacing: 0.05em; }
+.cw-bar.dictating > :is(.sb-state, .sb-mode, .sb-model, .sb-why, .sb-hint) { display: none; }
+.sb-dict { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.sd-dot { flex: none; width: 8px; height: 8px; background: var(--term-red); clip-path: var(--px-disc); animation: sdbeat 1.2s steps(2, jump-none) infinite; }
+@keyframes sdbeat { 50% { opacity: 0.3; } }
+.sd-meter { flex: none; display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.sd-meter i { width: 3px; background: var(--surface-3); }
+.sd-meter i:nth-child(1) { height: 4px; } .sd-meter i:nth-child(2) { height: 6px; } .sd-meter i:nth-child(3) { height: 8px; } .sd-meter i:nth-child(4) { height: 10px; } .sd-meter i:nth-child(5) { height: 12px; }
+.sd-meter i.lit { background: var(--work); }
+.sd-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.sd-text.hint { color: var(--text-3); }
+.sb-dict:is([data-state='denied'], [data-state='unavailable'], [data-state='failed']) .sd-text { color: var(--text-2); }
+.sd-act { flex: none; height: 20px; padding: 0 8px; border: var(--px) solid var(--edge); background: var(--surface-2); color: var(--text); font: 600 11px var(--font); cursor: pointer; }
+.sd-act:hover { border-color: var(--accent); }
+.sd-x { flex: none; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; background: none; color: var(--text-3); cursor: pointer; }
+.sd-x:hover { color: var(--text); }
+.role-badge { margin-left: 8px; padding: 1px 8px; font: 600 11px var(--font); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid var(--edge); white-space: nowrap; align-self: center; }
+.cw-persona { position: absolute; inset: 0; background: var(--surface); display: flex; flex-direction: column; overflow: hidden; }
+.pz-head { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--veil-2); }
+.pz-head b { flex: 1; }
+.pz-prev { width: 48px; height: 52px; overflow: hidden; background: var(--surface-2); flex: none; clip-path: var(--px-notch); }
+.pz-prev canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+.pz-body { overflow-y: auto; padding: 8px 14px 16px; display: grid; gap: 12px; align-content: start; scrollbar-width: thin; }
+.pz-sec { display: grid; gap: 6px; }
+.pz-lab { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
+.pz-role { background: var(--surface-2); border: 1px solid var(--veil-3); color: var(--text); padding: 7px 10px; font: 14px var(--font); outline: none; }
+.pz-role:focus-visible { border-color: var(--accent); }
+.pz-chips, .pz-sw { display: flex; flex-wrap: wrap; gap: 6px; }
+.pz-chip { padding: 4px 10px; border: 1px solid var(--veil-3); color: var(--text-2); background: transparent; font: 500 12px var(--font); cursor: pointer; transition: transform 100ms var(--ease-out), background-color 120ms, color 120ms; }
+.pz-chip:active:not(:disabled) { transform: scale(0.97); }
+.pz-chip.on { color: var(--accent); border-color: var(--edge-strong); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.pz-chip:disabled { opacity: 0.4; cursor: default; }
+.pz-dot { width: 24px; height: 24px; border: 2px solid transparent; box-shadow: inset 0 0 0 1px var(--veil-4); cursor: pointer; transition: transform 100ms var(--ease-out); }
+.pz-dot:active { transform: scale(0.94); }
+.pz-dot.on { border-color: var(--accent); }
+.pz-dot.none { background: repeating-linear-gradient(45deg, transparent 0 4px, var(--veil-4) 4px 6px); }
+.pz-foot { display: flex; justify-content: flex-end; }
+.pz-chip:focus-visible, .pz-dot:focus-visible, .pz-role:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cw-journal { position: absolute; inset: 0; background: var(--well); }
+/* Review of a session: the changes and checks, over the conversation. */
+.cw-review { position: absolute; inset: 0; background: var(--well); }
+/* The panels cover the terminal and the placard; they fade in over it and out, faster, in place (DESIGN.md, "Motion"). */
+.cw-journal, .cw-review, .cw-search, .cw-persona { z-index: 3; transition: opacity var(--t-in) var(--ease-out), display var(--t-in) allow-discrete; }
+@starting-style { .cw-journal, .cw-review, .cw-search, .cw-persona { opacity: 0; } }
+.cw-layer :is(.cw-journal, .cw-review, .cw-search, .cw-persona)[hidden] { opacity: 0; transition-duration: var(--t-out); }
+/* A tool's count sits beside its pictogram, inside the tile, never over it: a small brass tile with its dark bottom pixel. */
+.cw-ibtn:has(> .cw-count:not([hidden])) { width: auto; grid-auto-flow: column; gap: 5px; padding: 0 7px; }
+.cw-count { min-width: 14px; height: 14px; padding: 0 3px; box-sizing: border-box; background: var(--accent); color: var(--on-fill); font: 700 10px/12px var(--font);
+  text-align: center; font-variant-numeric: tabular-nums; pointer-events: none; box-shadow: inset 0 calc(-1 * var(--px)) 0 var(--accent-shade); }
+.cw-search { position: absolute; inset: 0; background: var(--surface); display: flex; flex-direction: column; }
+.cw-search .sin { margin: 12px 14px 8px; background: var(--surface-2); border: 1px solid var(--veil-3); color: var(--text); padding: 9px 12px; font: 14px var(--font); outline: none; }
+.cw-search .sin:focus-visible { border-color: var(--accent); }
+.cw-search .sres { overflow-y: auto; padding: 0 8px 12px; display: grid; gap: 2px; align-content: start; }
+.sh { padding: 8px 8px 4px; color: var(--text-2); font-size: 12px; }
+.sit { display: grid; gap: 2px; padding: 7px 10px; color: var(--text); font: 13px/1.45 var(--font); user-select: text; }
+.sit + .sit { border-top: 1px solid var(--veil-1); }
+.sit .ss { display: flex; gap: 8px; color: var(--text-2); font-size: 12px; }
+.sit .sw { color: var(--text); font-weight: 600; }
+.sit .sw:empty { display: none; }
+.sit mark { background: color-mix(in srgb, var(--accent) 28%, var(--surface)); color: var(--text-hi); box-shadow: inset 0 0 0 1px var(--edge-strong); }
+
+.cw-rename { width: 100%; box-sizing: border-box; font: 650 15px var(--font, inherit); letter-spacing: 0.01em; color: inherit; background: var(--veil-2); border: 1px solid var(--accent); padding: 1px 6px; outline: none; }
+
+/* Header icons: the shared set from web/src/ui/glyphs.ts (20 grid, 1.5 stroke). */
+.cw-btns .cw-ibtn .gl { display: block; width: 18px; height: 18px; }
+.cw-btns .cw-ibtn .alt { display: none; }
+.cw-btns .cw-ibtn.on .alt { display: block; }
+/* Only a button with an `alt` glyph swaps its icon; a count badge (a span) is not a second icon. */
+.cw-btns .cw-ibtn.on > .main:not(:only-of-type) { display: none; }
+.cw-sep { flex: none; width: 1px; height: 18px; margin: 0 5px; background: var(--veil-3); }
+/* The secondary tools live in the "More" menu only (the same actions, with their names); their buttons stay hidden. */
+.cw-btns .cw-sec { display: none; }
+.cw-moremenu { right: 10px; overflow-y: auto; }
+.cw-mi { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; padding: 7px 10px; border: 0; background: none; color: var(--text); text-align: left; font: 500 13px/1.25 var(--font); cursor: pointer; }
+.cw-mi .gl { flex: none; width: 18px; height: 18px; color: var(--text-2); }
+.cw-mi.on .gl { color: var(--accent); }
+.cw-mi:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* Rename and Archive, last, apart from the tools: they change the conversation itself (its name, where it is). */
+.cw-moremenu > .cw-mi.end { margin-top: 4px; box-shadow: 0 -1px 0 var(--line); }
+@media (hover: hover) and (pointer: fine) { .cw-mi:hover { background: var(--surface-2); } }
+
+/* Reduce animations (system or app setting): nothing moves. The menus, the strip's lines and the panels over the terminal keep their
+   fade, in place (`--rise` at 0); everything else has no transition and no animation. */
+.cw-layer.reduce { --rise: 0px; }
+@media (prefers-reduced-motion: reduce) { .cw-layer :not(.cw-openin, .cw-sl, .cw-journal, .cw-review, .cw-search, .cw-persona), .cw-layer *::before, .cw-layer *::after { transition: none !important; animation: none !important; } }
+.cw-layer.reduce :not(.cw-openin, .cw-sl, .cw-journal, .cw-review, .cw-search, .cw-persona), .cw-layer.reduce *::before, .cw-layer.reduce *::after { transition: none !important; animation: none !important; }
+
+/* "Open in…" menu: anchored under the header button, one row per option with its explanation. */
+.cw-openin { position: absolute; z-index: 4; right: 10px; top: 56px; display: grid; gap: 2px; width: min(320px, calc(100% - 20px)); box-sizing: border-box; padding: 6px; background: var(--surface); box-shadow: var(--ring-strong), var(--float);
+  opacity: 0; translate: 0 calc(-1 * var(--rise)); transition: opacity var(--t-in) var(--ease-out), translate var(--t-in) var(--ease-out), display var(--t-in) allow-discrete; }
+.cw-openin.in { opacity: 1; translate: 0 0; }
+/* Closed, a menu fades back up, faster, and takes no click on its way out. */
+.cw-layer .cw-openin[hidden] { transition-duration: var(--t-out); }
+.cw-layer :is(.cw-openin, .cw-journal, .cw-review, .cw-search, .cw-persona)[hidden], .cw-layer :is(.cw-openin, .cw-journal, .cw-review, .cw-search, .cw-persona)[hidden] * { pointer-events: none !important; }
+.cw-oi { display: grid; gap: 2px; width: 100%; box-sizing: border-box; padding: 8px 10px; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; font: 500 13px/1.25 var(--font); }
+.cw-oi .oi-l { color: var(--text-hi); font-weight: 650; }
+.cw-oi .oi-h { color: var(--text-2); font-size: 12px; }
+.cw-oi:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .cw-oi:hover { background: var(--surface-2); } }
+
+/* Handover links (issue #42): "Handed over to Codex: …" / "Continued from Claude Code: …", one per line under the status. The column
+   is the identity's width, never the text's: a long link ends in "…" (issue #51) and its title gives it whole. */
+.cw-links { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 2px; min-width: 0; margin-top: 2px; }
+.cw-hlink { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; padding: 0; border: 0; background: none; color: var(--accent); font: 600 13px var(--font); cursor: pointer; }
+.cw-hlink .ai-icon { flex: none; }
+.cw-hlink span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .cw-hlink:hover span { text-decoration: underline; text-underline-offset: 3px; } }
+.cw-hlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

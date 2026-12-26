@@ -1,0 +1,103 @@
+{
+  "type": "response",
+  "id": "c-1003",
+  "ok": true,
+  "result": {
+              "status": "created",
+              "session": {
+                           "id": "ses_01JC8Z3KAT",
+                           "source": "claude-spawned",
+                           "provider": {
+                                         "kind": "claude",
+                                         "sessionId": "5c4f50fb-aca6-464f-a394-68ab697dcf51",
+                                         "version": "2.1.292",
+                                         "entry": "sdk",
+                                         "app": null
+                                       },
+                           "projectId": "prj_7f3a91c2",
+                           "roomId": "rom_atlas",
+                           "seat": 2,
+                           "title": "Relecture du cache",
+                           "appearanceSeed": 3180226561,
+                           "persona": {
+                                        "role": "Architecte",
+                                        "look": {
+                                                  "skin": 2,
+                                                  "hair": 5,
+                                                  "style": "bun",
+                                                  "shirt": 6,
+                                                  "pants": 1,
+                                                  "accessory": "glasses",
+                                                  "tie": 3
+                                                },
+                                        "desk": ["plant","mug"]
+                                      },
+                           "state": "working",
+                           "stateSince": 1794020000000,
+                           "stateSource": "process",
+                           "stateReason": null,
+                           "processAlive": true,
+                           "lastSignalAt": 1794019999700,
+                           "currentTool": null,
+                           "activity": "Lance les tests du cache",
+                           "waiting": null,
+                           "capabilities": {
+                                             "canRead": {"allowed":true,"modes":["live"],"reason":null},
+                                             "canReply": {"allowed":true,"modes":["direct"],"reason":null},
+                                             "canApprove": {
+                                                             "allowed": true,
+                                                             "modes": ["native_surface"],
+                                                             "reason": null
+                                                           },
+                                             "canStop": {
+                                                          "allowed": true,
+                                                          "modes": ["interrupt","terminate"],
+                                                          "reason": null
+                                                        },
+                                             "canResume": {
+                                                            "allowed": false,
+                                                            "modes": [],
+                                                            "reason": {
+                                                                        "code": "cap.resume.alive",
+                                                                        "text": "Déjà en cours"
+                                                                      }
+                                                          }
+                                           },
+                           "branch": "refonte-cache",
+                           "worktree": "cache",
+                           "workdir": "moteur",
+                           "startedAt": 1794020000000,
+                           "endedAt": null,
+                           "durationMs": 0,
+                           "context": null,
+                           "cost": null,
+                           "model": {"id":"claude-haiku-4-5-20251001","label":"Haiku 4.5"},
+                           "permissionMode": "manual",
+                           "codexMode": null,
+                           "modeHeld": null,
+                           "remoteControl": true,
+                           "subagents": [],
+                           "terminal": {
+                                         "available": true,
+                                         "level": "live_screen",
+                                         "reason": null,
+                                         "commandActive": false,
+                                         "hosted": true,
+                                         "screen": "busy"
+                                       },
+                           "outbox": null,
+                           "stats": {
+                                      "messages": 1,
+                                      "turns": 0,
+                                      "filesTouched": 0,
+                                      "linesAdded": 0,
+                                      "linesRemoved": 0
+                                    },
+                           "warnings": [],
+                           "experimental": false,
+                           "archived": false,
+                           "archivedAt": null,
+                           "resumedFrom": null
+                         }
+            }
+}

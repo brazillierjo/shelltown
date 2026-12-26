@@ -1,0 +1,23 @@
+{
+  "type": "event",
+  "seq": 40142,
+  "at": 1794020000020,
+  "event": "session.updated",
+  "data": {
+            "sessionId": "ses_01JC8Z9LOC",
+            "patch": {
+                       "state": "waiting_permission",
+                       "stateSince": 1794020000000,
+                       "stateSource": "hook",
+                       "currentTool": null,
+                       "waiting": {
+                                    "kind": "permission",
+                                    "permissionId": "prm_5f0c9a7e2b1d48c6a3e7d90b1c2f6a48",
+                                    "questionId": null,
+                                    "since": 1794020000000,
+                                    "queued": 0
+                                  },
+                       "lastSignalAt": 1794020000000
+                     }
+          }
+}

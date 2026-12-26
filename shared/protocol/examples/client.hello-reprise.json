@@ -1,0 +1,9 @@
+{
+  "type": "hello",
+  "protocol": {"major":1,"minor":0},
+  "client": {"kind":"browser-dev","name":"shelltown-web","version":"0.1.0"},
+  "locale": "en",
+  "features": ["transcript.follow"],
+  "resume": {"streamId":"str_01JC8A","seq":40100},
+  "auth": {"scheme":"dev-token","token":"jeton-de-developpement-aleatoire"}
+}

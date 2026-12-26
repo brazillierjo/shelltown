@@ -1,0 +1,31 @@
+{
+  "type": "event",
+  "seq": 40160,
+  "at": 1794020000200,
+  "event": "quota.updated",
+  "data": {
+            "provider": {
+                          "provider": "claude",
+                          "availability": "known",
+                          "state": "near_limit",
+                          "source": "statusline",
+                          "updatedAt": 1794020000000,
+                          "windows": [
+                                       {
+                                         "id": "five_hour",
+                                         "durationMinutes": 300,
+                                         "percentUsed": 35,
+                                         "resetsAt": 1794028040000,
+                                         "status": "ok"
+                                       },
+                                       {
+                                         "id": "seven_day",
+                                         "durationMinutes": 10080,
+                                         "percentUsed": null,
+                                         "resetsAt": 1794320000000,
+                                         "status": "warning"
+                                       }
+                                     ]
+                        }
+          }
+}

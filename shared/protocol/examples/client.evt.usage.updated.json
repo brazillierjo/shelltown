@@ -1,0 +1,26 @@
+{
+  "type": "event",
+  "seq": 40159,
+  "at": 1794020000190,
+  "event": "usage.updated",
+  "data": {
+            "usage": {
+                       "asOf": 1794020000000,
+                       "counters": {
+                                     "sessions": 6,
+                                     "working": 3,
+                                     "tool": 1,
+                                     "waiting": 1,
+                                     "idle": 0,
+                                     "onBreak": 1,
+                                     "done": 0,
+                                     "error": 0,
+                                     "stopped": 0,
+                                     "unknown": 1
+                                   },
+                       "tokens": {"input":412000,"output":58120,"cacheRead":2100000,"cacheWrite":90000},
+                       "cost": {"usd":3.87,"estimated":true},
+                       "limits": []
+                     }
+          }
+}

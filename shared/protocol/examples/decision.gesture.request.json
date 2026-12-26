@@ -1,0 +1,22 @@
+{
+  "type": "gesture.request",
+  "gesture": {
+               "id": "ges_01JC91FOLD",
+               "kind": "folder_pick",
+               "title": {"code":"gx.folder.title","text":"Ajouter un projet"},
+               "body": {
+                         "code": "gx.folder.body",
+                         "text": "Choisissez le dossier du projet. Avant toute session, Shelltown montre ce que son dépôt exécuterait."
+                       },
+               "fields": [],
+               "confirmLabel": {"code":"gesture.confirm","text":"Choisir…"},
+               "cancelLabel": {"code":"gesture.cancel","text":"Annuler"},
+               "folderPick": true,
+               "expiresAt": 1794020300000,
+               "armDelayMs": 800,
+               "fingerprint": {
+                                "algo": "sha256-jcs-v1",
+                                "value": "418636b029607edd138ee168d740e643fb1d4c0e6b0c385c2f3b2835261ecf3b"
+                              }
+             }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "event",
+  "seq": 40161,
+  "at": 1794020000210,
+  "event": "memory.updated",
+  "data": {"summary":{"projectId":"prj_7f3a91c2","count":2,"latestAt":1794016400000}}
+}

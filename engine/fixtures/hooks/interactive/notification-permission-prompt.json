@@ -1,0 +1,9 @@
+{
+ "session_id": "bf6e2aea-5545-4165-9202-8681a59bb427",
+ "transcript_path": "/Users/example/.claude/projects/-Users-example-projets-demo/bf6e2aea-5545-4165-9202-8681a59bb427.jsonl",
+ "cwd": "/Users/example/projets/demo",
+ "prompt_id": "8d627b53-3562-41b0-94d5-b41eafa76f9f",
+ "hook_event_name": "Notification",
+ "message": "Claude needs your permission",
+ "notification_type": "permission_prompt"
+}

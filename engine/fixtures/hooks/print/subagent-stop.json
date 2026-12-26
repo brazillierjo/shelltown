@@ -1,0 +1,23 @@
+{
+ "session_id": "a9a5b089-0613-433c-9a4d-334bc41b3a81",
+ "transcript_path": "/Users/example/.claude/projects/-Users-example-projets-demo/a9a5b089-0613-433c-9a4d-334bc41b3a81.jsonl",
+ "cwd": "/Users/example/projets/demo",
+ "prompt_id": "196e1b5f-0fba-4f9d-91e9-1c9f7fc6204c",
+ "permission_mode": "default",
+ "agent_id": "a7350bb7f8f3cb431",
+ "agent_type": "general-purpose",
+ "hook_event_name": "SubagentStop",
+ "stop_hook_active": false,
+ "agent_transcript_path": "/Users/example/.claude/projects/-Users-example-projets-demo/a9a5b089-0613-433c-9a4d-334bc41b3a81/subagents/agent-a7350bb7f8f3cb431.jsonl",
+ "last_assistant_message": "Rapport du sous-agent : rien a signaler.",
+ "background_tasks": [
+  {
+   "id": "a7350bb7f8f3cb431",
+   "type": "subagent",
+   "status": "running",
+   "description": "Sous-agent test",
+   "agent_type": "general-purpose"
+  }
+ ],
+ "session_crons": []
+}

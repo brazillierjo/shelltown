@@ -1,0 +1,7 @@
+{
+  "type": "decision.settings",
+  "sound": {"enabled":false,"volume":0.4},
+  "locale": "en",
+  "screen": "shelltown",
+  "shelltownDisplay": 1
+}

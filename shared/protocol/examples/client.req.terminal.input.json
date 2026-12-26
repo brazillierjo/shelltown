@@ -1,0 +1,6 @@
+{
+  "type": "request",
+  "id": "c-1077",
+  "method": "terminal.input",
+  "params": {"subscriptionId":"sub_01JC95TERM","data":"\u001b[A"}
+}

@@ -1,0 +1,7 @@
+{
+  "type": "event",
+  "seq": 1,
+  "at": 1794020000000,
+  "event": "session.updated",
+  "data": {"sessionId":"ses_01JC8Z9LOC","patch":{"cwd":"/Users/example/projets/atlas"}}
+}

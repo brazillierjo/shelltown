@@ -1,0 +1,15 @@
+{
+ "CLAUDE_CODE_MESSAGING_TOKEN": "<present len=32>",
+ "CLAUDE_CODE_ENTRYPOINT": "cli",
+ "CLAUDE_PROJECT_DIR": "/Users/example/projets/demo",
+ "CLAUDE_PID": "<present len=5>",
+ "CLAUDE_CODE_CHILD_SESSION": "<present len=1>",
+ "CLAUDE_CODE_SESSION_ATTENDED": "<present len=1>",
+ "ANTHROPIC_BASE_URL": "<present len=22>",
+ "CLAUDE_CONFIG_DIR": "<present len=56>",
+ "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "<present len=1>",
+ "ANTHROPIC_AUTH_TOKEN": "<present len=17>",
+ "CLAUDE_CODE_SESSION_ID": "bf6e2aea-5545-4165-9202-8681a59bb427",
+ "CLAUDECODE": "<present len=1>",
+ "CLAUDE_CODE_MESSAGING_SOCKET": "/tmp/cc-socks/28526.sock"
+}

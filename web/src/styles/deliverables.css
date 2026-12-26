@@ -1,0 +1,4 @@
+/* Deliverables in the project dashboard: the list under a project card. */
+.dash-dlv { margin: 6px 0 2px; }
+.dash-dlv .dash-agents { margin: 0; }
+.dash-file .dash-at { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
